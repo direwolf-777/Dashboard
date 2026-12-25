@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1D24" />
+      <stop offset="100%" stop-color="#0E1014" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="32%" stop-color="#9B72CB" />
+      <stop offset="58%" stop-color="#EA4335" />
+      <stop offset="80%" stop-color="#FBBC04" />
+      <stop offset="100%" stop-color="#34A853" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#8AB4F8" />
+      <stop offset="52%" stop-color="#A882F6" />
+      <stop offset="100%" stop-color="#F28B82" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.28" />
+      <stop offset="65%" stop-color="#9B72CB" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#111315" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Full-bleed maskable background -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
+  <circle cx="256" cy="256" r="220" fill="url(#glow)" />
+
+  <!-- Outer Hub ring -->
+  <circle cx="256" cy="256" r="148" fill="#16181D" stroke="url(#ringGrad)" stroke-width="18" />
+
+  <!-- Subtle 4-tile grid hint inside ring -->
+  <g opacity="0.22" fill="#E8EAED">
+    <rect x="192" y="192" width="54" height="54" rx="14" />
+    <rect x="266" y="192" width="54" height="54" rx="14" />
+    <rect x="192" y="266" width="54" height="54" rx="14" />
+    <rect x="266" y="266" width="54" height="54" rx="14" />
+  </g>
+
+  <!-- Center Gemini / Hub sparkle -->
+  <path
+    d="M256 154 C261 214 298 251 358 256 C298 261 261 298 256 358 C251 298 214 261 154 256 C214 251 251 214 256 154 Z"
+    fill="url(#sparkGrad)"
+  />
+</svg>

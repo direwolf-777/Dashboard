@@ -1,0 +1,32 @@
+{
+  "name": "Google Hub Dashboard",
+  "short_name": "Pixel Hub",
+  "description": "Echo Show-inspired Google Workspace & smart home tablet hub dashboard with Gemini, live weather, and secret Gist sync.",
+  "start_url": "./pixel_tablet_hub_mode_v2_mockup.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "categories": ["productivity", "utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111315" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pixel Hub" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <title>Pixel Tablet Hub — v2 Interactive Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            hubBg: '#111315',
+            hubCard: '#1C1E22',
+            hubCardAlt: '#23262B',
+            hubBorder: 'rgba(255, 255, 255, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #8AB4F8;
+      --accent-soft: rgba(138, 180, 248, 0.14);
+      --accent-dark: #0B1B36;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #111315;
+      color: #F1F3F4;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); color: var(--accent-dark); }
+    .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent); }
+    .accent-border:focus-within { border-color: var(--accent); }
+
+    @keyframes spinGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .gemini-ring-glow {
+      background: conic-gradient(from 0deg, #4285F4, #9B72CB, #D96570, #F4B400, #0F9D58, #4285F4);
+      animation: spinGlow 6s linear infinite;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.07) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .ambient-motion {
+      animation: kenBurns 22s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 188, 4, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(251, 188, 4, 0); }
+    }
+    .timer-ring-alert {
+      animation: pulseRing 1.3s ease-in-out infinite;
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+
+    /* Custom sleek range slider for smart home lights & music */
+    input[type="range"].hub-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+    input[type="range"].hub-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid #1C1E22;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+    .dock-btn.active {
+      background-color: var(--accent-soft);
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: background 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #E8EAED;
+      transition: transform 0.2s ease;
+    }
+    .toggle-switch.on {
+      background: var(--accent);
+    }
+    .toggle-switch.on::after {
+      transform: translateX(18px);
+      background: #0B1B36;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-hubBg text-[#F1F3F4] flex flex-col justify-between select-none">
+
+  <!-- =====================================================================
+       MAIN HUB SHELL
+  ====================================================================== -->
+  <div class="w-full max-w-[1480px] mx-auto flex-1 flex flex-col px-4 sm:px-6 lg:px-7 pt-2.5 pb-2">
+
+    <!-- 1. TOP STATUS BAR -->
+    <header class="flex items-center justify-between gap-3 mb-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- App Drawer Button -->
+        <button
+          onclick="openAppDrawer()"
+          title="Open Google Workspace Apps"
+          class="w-11 h-11 rounded-2xl accent-bg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center shadow-lg shrink-0 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+            <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+            <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+          </svg>
+        </button>
+
+        <!-- Active View Pill + Mockup Badge -->
+        <div class="hidden sm:flex items-center gap-2 bg-white/5 border border-white/5 rounded-full px-3 py-1.5">
+          <span id="headerViewLabel" class="text-xs font-semibold tracking-wide text-zinc-200">Hub Home</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider accent-text">v2 Mockup</span>
+        </div>
+
+        <!-- Live Running Timer Pill (shown when any timer is active) -->
+        <button
+          id="headerTimerPill"
+          onclick="switchView('timers')"
+          class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer shrink-0"
+        >
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="headerTimerText" class="tabular-nums">05:00</span>
+        </button>
+      </div>
+
+      <!-- Right Status Controls -->
+      <div class="flex items-center gap-2 sm:gap-3.5">
+        <!-- Persistence Indicator (subtle dot) -->
+        <button
+          onclick="switchView('settings')"
+          title="Changes auto-saved locally in browser"
+          class="hidden md:flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-zinc-200 bg-white/[0.03] hover:bg-white/5 px-2.5 py-1.5 rounded-full border border-white/5 transition cursor-pointer"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Saved locally
+        </button>
+
+        <!-- Ambient Mode Preview Button -->
+        <button
+          onclick="enterAmbientMode()"
+          title="Start Ambient Photo Frame"
+          class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 flex items-center justify-center text-zinc-300 hover:text-white transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="9" cy="10" r="1.6"/>
+            <path d="M21 16l-5-5-4 4-2-2-7 7"/>
+          </svg>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button
+          id="fullscreenBtn"
+          onclick="toggleFullscreen()"
+          title="Toggle Fullscreen (Kiosk Mode)"
+          class="hidden sm:flex w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 items-center justify-center text-zinc-300 hover:text-white transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
+          </svg>
+        </button>
+
+        <!-- Weather Pill -->
+        <button
+          id="headerWeatherBtn"
+          onclick="openWeatherModal()"
+          class="flex items-center gap-1.5 text-zinc-100 hover:bg-white/5 px-2.5 py-1.5 rounded-full transition cursor-pointer"
+          title="Local Weather Forecast"
+        >
+          <span id="headerWeatherIcon" class="flex items-center justify-center">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none">
+              <circle cx="12" cy="12" r="5.5" fill="#FBBF24" />
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M13 24h11a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 13.1 13.5 4.5 4.5 0 0 0 13 24Z" fill="#E2E8F0" />
+            </svg>
+          </span>
+          <span id="headerWeatherTemp" class="text-lg sm:text-xl font-semibold tracking-tight tabular-nums">72°</span>
+        </button>
+
+        <!-- Live Digital Clock -->
+        <div id="liveClock" class="text-lg sm:text-2xl font-semibold tracking-tight text-zinc-100 tabular-nums min-w-[3.2rem] text-right">
+          7:14
+        </div>
+
+        <!-- Glowing Gemini Ring Button -->
+        <button
+          onclick="openGeminiModal()"
+          title="Ask Google Gemini"
+          class="relative w-10 h-10 rounded-full p-[2.5px] flex items-center justify-center group active:scale-95 transition cursor-pointer shrink-0"
+        >
+          <span class="absolute inset-0 rounded-full gemini-ring-glow opacity-90 group-hover:opacity-100 blur-[1px]"></span>
+          <span class="relative w-full h-full rounded-full bg-[#181A1D] flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="geminiGradTop" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4285F4" />
+                  <stop offset="50%" stop-color="#9B72CB" />
+                  <stop offset="100%" stop-color="#D96570" />
+                </linearGradient>
+              </defs>
+              <path d="M12 2C12.4 7.2 16.8 11.6 22 12C16.8 12.4 12.4 16.8 12 22C11.6 16.8 7.2 12.4 2 12C7.2 11.6 11.6 7.2 12 2Z" fill="url(#geminiGradTop)" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. MAIN BODY: LEFT MULTI-VIEW DOCK + ACTIVE CANVAS -->
+    <main class="flex-1 flex flex-col lg:flex-row gap-4 items-stretch min-h-0">
+
+      <!-- LEFT VERTICAL DOCK -->
+      <nav
+        aria-label="Hub Navigation Dock"
+        class="flex lg:flex-col items-center justify-between lg:justify-between gap-2 bg-[#191B1E]/95 border border-hubBorder rounded-[28px] p-2 sm:p-2.5 shadow-xl overflow-x-auto lg:overflow-visible shrink-0"
+      >
+        <div class="flex lg:flex-col items-center gap-1.5 sm:gap-2">
+          <!-- Hub Home -->
+          <button data-view="home" onclick="switchView('home')" title="Hub Home" class="dock-btn w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <svg class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+              <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+            </svg>
+          </button>
+
+          <!-- Workspace (Gmail + Tasks + Drive) -->
+          <button data-view="workspace" onclick="switchView('workspace')" title="Google Workspace (Gmail, Tasks, Drive)" class="dock-btn relative w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z" fill="#1F2937"/>
+              <path d="M4 8l8 5.5L20 8" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 8v8.5A2.5 2.5 0 0 0 6.5 19H7V10L4 8Z" fill="#4285F4"/>
+              <path d="M20 8v8.5a2.5 2.5 0 0 1-2.5 2.5H17V10l3-2Z" fill="#34A853"/>
+            </svg>
+            <span id="dockUnreadBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#EA4335] text-white text-[10px] font-bold flex items-center justify-center border-2 border-[#191B1E]"></span>
+          </button>
+
+          <!-- Calendar -->
+          <button data-view="calendar" onclick="switchView('calendar')" title="Google Calendar & Meet" class="dock-btn w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <div class="w-7 h-7 rounded-lg bg-white flex flex-col items-center justify-center overflow-hidden shadow-sm">
+              <div class="w-full h-2 bg-[#4285F4]"></div>
+              <span id="dockCalNum" class="text-[11px] font-extrabold text-[#1A73E8] leading-none mt-0.5 tabular-nums">14</span>
+            </div>
+          </button>
+
+          <!-- Keep & Lists -->
+          <button data-view="keep" onclick="switchView('keep')" title="Google Keep & Lists" class="dock-btn w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <div class="w-7 h-7 rounded-lg bg-[#FBBC04] flex items-center justify-center shadow-sm">
+              <svg class="w-4 h-4 text-[#202124]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>
+              </svg>
+            </div>
+          </button>
+
+          <!-- Smart Home & Media -->
+          <button data-view="smarthome" onclick="switchView('smarthome')" title="Google Home & Media" class="dock-btn w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L3 10.5V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9.5L12 3z" stroke="#4285F4" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M3 10.5L12 3l9 7.5" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M4 21h16" stroke="#34A853" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M21 10.5V20" stroke="#FBBC05" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <!-- Kitchen Timers & Alarms -->
+          <button data-view="timers" onclick="switchView('timers')" title="Timers & Alarms" class="dock-btn w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex lg:flex-col items-center gap-1.5 sm:gap-2">
+          <!-- Ambient Photos -->
+          <button onclick="enterAmbientMode()" title="Google Photos Ambient Frame" class="dock-btn w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+              <path d="M12 12V3a4.5 4.5 0 0 1 4.5 4.5c0 2.48-2.02 4.5-4.5 4.5z" fill="#EA4335"/>
+              <path d="M12 12h9a4.5 4.5 0 0 1-4.5 4.5c-2.48 0-4.5-2.02-4.5-4.5z" fill="#FBBC05"/>
+              <path d="M12 12v9a4.5 4.5 0 0 1-4.5-4.5c0-2.48 2.02-4.5 4.5-4.5z" fill="#34A853"/>
+              <path d="M12 12H3a4.5 4.5 0 0 1 4.5-4.5c2.48 0 4.5 2.02 4.5 4.5z" fill="#4285F4"/>
+            </svg>
+          </button>
+
+          <!-- Settings -->
+          <button data-view="settings" onclick="switchView('settings')" title="Hub Settings & Persistence" class="dock-btn w-11 h-11 rounded-2xl bg-[#25282E] hover:bg-[#30343C] flex items-center justify-center transition active:scale-90 shrink-0 cursor-pointer">
+            <svg class="w-5 h-5 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- MAIN DYNAMIC VIEW CONTAINER -->
+      <div id="viewContainer" class="flex-1 min-w-0 flex flex-col">
+        <!-- Rendered by JS according to state.activeView -->
+      </div>
+    </main>
+
+    <!-- 3. BOTTOM PIXEL NAVIGATION PILL -->
+    <footer class="mt-2 pt-0.5 flex items-center justify-center">
+      <button
+        onclick="switchView('home')"
+        title="Return to Hub Home"
+        class="w-28 h-1.5 rounded-full bg-white/35 hover:bg-white/75 transition cursor-pointer"
+      ></button>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       AMBIENT PHOTO FRAME MODE OVERLAY
+  ====================================================================== -->
+  <div
+    id="ambientOverlay"
+    onclick="exitAmbientMode()"
+    class="fixed inset-0 z-[60] hidden flex-col justify-between p-8 sm:p-12 cursor-pointer overflow-hidden"
+  >
+    <!-- Animated Scene Backdrop -->
+    <div id="ambientBackdrop" class="absolute inset-0 ambient-motion transition-all duration-1000"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/35"></div>
+
+    <!-- Top Row -->
+    <div class="relative z-10 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span id="ambientCaption" class="text-xs font-medium tracking-wider uppercase text-white/75 bg-black/25 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+          Family Favorites • Alpine Dusk
+        </span>
+        <span id="ambientTimerPill" class="hidden text-xs font-semibold text-amber-200 bg-amber-500/20 backdrop-blur-md px-3 py-1.5 rounded-full border border-amber-300/30 tabular-nums"></span>
+      </div>
+      <div class="text-xs text-white/60 bg-black/20 px-3 py-1.5 rounded-full">Tap anywhere to wake</div>
+    </div>
+
+    <!-- Bottom Clock / Weather / Next Event -->
+    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div id="ambientClock" class="text-7xl sm:text-8xl font-bold tracking-tight text-white leading-none tabular-nums drop-shadow-xl">
+          7:14
+        </div>
+        <div id="ambientDate" class="text-lg sm:text-xl font-medium text-white/85 mt-2">
+          Wednesday, July 14
+        </div>
+      </div>
+      <div class="flex flex-col sm:items-end gap-2">
+        <div id="ambientWeatherRow" class="flex items-center gap-2 text-2xl font-semibold text-white">
+          <span id="ambientWeatherEmoji">⛅</span>
+          <span id="ambientWeatherTemp">72°</span>
+          <span id="ambientWeatherCond" class="text-sm font-normal text-white/75">Partly Cloudy</span>
+        </div>
+        <div id="ambientNextEvent" class="text-sm text-white/85 bg-black/30 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+          Next: Dentist appointment • 12 – 1 PM
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL OVERLAY
+  ====================================================================== -->
+  <div
+    id="hubModal"
+    onclick="if(event.target === this) closeHubModal()"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+  >
+    <div class="w-full max-w-lg bg-[#1E2023] border border-white/15 rounded-[28px] p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalBadge" class="w-3 h-3 rounded-full shrink-0"></span>
+          <h3 id="modalTitle" class="text-lg font-bold text-white truncate">Modal</h3>
+        </div>
+        <button onclick="closeHubModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="modalBody" class="text-sm text-zinc-200 space-y-4 max-h-[70vh] overflow-y-auto custom-scroll pr-1"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION BAR
+  ====================================================================== -->
+  <div id="toastWrap" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden">
+    <div class="flex items-center gap-3 bg-[#262930] border border-white/15 text-zinc-100 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-2xl">
+      <span id="toastMsg">Saved</span>
+      <button id="toastUndoBtn" class="hidden font-bold accent-text hover:underline cursor-pointer">Undo</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONSTANTS, THEMES & DEFAULT DEMO STATE
+    ====================================================================== */
+    const STORAGE_KEY = 'pixel_hub_v2_mockup_state_v1';
+    const LOCAL_SECRETS_KEY = 'pixel_hub_v2_local_secrets_v1';
+    const WEATHER_CACHE_KEY = 'pixel_hub_v2_weather_cache_v1';
+    const GIST_FILENAME = 'pixel-hub-config.json';
+    const GOOGLE_SCOPES = [
+      'https://www.googleapis.com/auth/calendar.events',
+      'https://www.googleapis.com/auth/tasks',
+      'https://www.googleapis.com/auth/gmail.readonly',
+      'https://www.googleapis.com/auth/drive.metadata.readonly'
+    ].join(' ');
+
+    const THEMES = {
+      blue:   { name: 'Pixel Blue',  accent: '#8AB4F8', soft: 'rgba(138, 180, 248, 0.14)', dark: '#0B1B36' },
+      teal:   { name: 'Mint Teal',   accent: '#78D9EC', soft: 'rgba(120, 217, 236, 0.14)', dark: '#06262C' },
+      violet: { name: 'Iris Violet', accent: '#C58AF9', soft: 'rgba(197, 138, 249, 0.14)', dark: '#240E3B' },
+      amber:  { name: 'Warm Amber',  accent: '#FDD663', soft: 'rgba(253, 214, 99, 0.14)',  dark: '#2D2004' }
+    };
+
+    const AMBIENT_SCENES = [
+      {
+        caption: 'Family Favorites • Alpine Dusk',
+        css: 'radial-gradient(circle at 72% 28%, rgba(251,146,60,0.45), transparent 45%), radial-gradient(circle at 22% 70%, rgba(56,189,248,0.32), transparent 50%), linear-gradient(155deg, #0F172A 0%, #1E293B 38%, #3B1D4E 72%, #111827 100%)'
+      },
+      {
+        caption: 'Summer Trip • Coastal Horizon',
+        css: 'radial-gradient(circle at 68% 35%, rgba(253,224,71,0.38), transparent 40%), linear-gradient(170deg, #0C4A6E 0%, #0E7490 42%, #1E3A5F 75%, #0F172A 100%)'
+      },
+      {
+        caption: 'Weekend Cabin • Misty Pines',
+        css: 'radial-gradient(circle at 30% 25%, rgba(52,211,153,0.3), transparent 48%), linear-gradient(160deg, #064E3B 0%, #134E4A 40%, #1E293B 78%, #0B1120 100%)'
+      },
+      {
+        caption: 'Desert Roadtrip • Golden Hour',
+        css: 'radial-gradient(circle at 55% 42%, rgba(244,114,182,0.38), transparent 45%), radial-gradient(circle at 20% 80%, rgba(251,191,36,0.28), transparent 50%), linear-gradient(150deg, #31102F 0%, #7C2D12 48%, #1E1B4B 100%)'
+      }
+    ];
+
+    const TRACKS = [
+      { id: 1, title: 'Lo-Fi Kitchen Beats', artist: 'YouTube Music Mix', duration: 214, color: 'from-indigo-600 via-purple-600 to-pink-500' },
+      { id: 2, title: 'Sunday Morning Espresso', artist: 'Acoustic Chill Radio', duration: 196, color: 'from-amber-600 via-orange-600 to-rose-600' },
+      { id: 3, title: 'Neon Rain on Glass', artist: 'Synthwave Focus', duration: 248, color: 'from-cyan-600 via-blue-700 to-indigo-800' },
+      { id: 4, title: 'Golden Hour Drive', artist: 'Indie Coastal', duration: 185, color: 'from-emerald-600 via-teal-600 to-sky-700' }
+    ];
+
+    function createDefaultState() {
+      return {
+        userName: 'Olivia',
+        theme: 'blue',
+        activeView: 'home',
+        mediaTab: 'tv', // 'tv' | 'music'
+        useLiveDate: false,
+        showSeconds: false,
+        ambientTimeoutMin: 5, // 0 = off
+        wakeLockEnabled: false,
+        isTvPlaying: false,
+        music: {
+          trackIndex: 0,
+          isPlaying: false,
+          progressSec: 68,
+          volume: 65
+        },
+        shoppingItems: [
+          { id: 1, text: 'Bananas', checked: false, cat: 'Produce' },
+          { id: 2, text: 'Cucumber', checked: false, cat: 'Produce' },
+          { id: 3, text: 'Red onions', checked: false, cat: 'Produce' },
+          { id: 4, text: 'Spring greens', checked: false, cat: 'Produce' },
+          { id: 5, text: 'Olive oil', checked: true, cat: 'Pantry' }
+        ],
+        keepNotes: [
+          { id: 101, title: 'Meal Plan (This Week)', body: 'Mon: Lemon Salmon Salad\nTue: Taco Night\nWed: Pesto Pasta\nThu: Stir-fry bowls', color: '#2B3A2F', pinned: true },
+          { id: 102, title: 'Guest Wi-Fi', body: 'Network: CedarHome_5G\nPass: sunflower-2026', color: '#2D3142', pinned: true },
+          { id: 103, title: 'Hardware Store', body: '• 20x25 HVAC filter\n• Warm white LED bulbs (4pk)\n• Picture hangers', color: '#3F3524', pinned: false }
+        ],
+        tasks: [
+          { id: 201, title: 'Confirm dentist insurance card', due: 'Today', done: false, priority: 'high' },
+          { id: 202, title: 'Pack Zoe’s shin guards & water bottle', due: 'Today, 3:30 PM', done: false, priority: 'high' },
+          { id: 203, title: 'Review shared Q3 family budget sheet', due: 'Tomorrow', done: false, priority: 'normal' },
+          { id: 204, title: 'Water patio herbs', due: 'Done', done: true, priority: 'normal' }
+        ],
+        emails: [
+          { id: 301, sender: 'Oakridge Elementary', subject: 'Spirit Week Reminder: Pajama Day', snippet: 'Just a quick reminder that tomorrow is Pajama Day! No slippers for PE class...', time: '8:12 AM', unread: true, starred: true },
+          { id: 302, sender: 'Bright Smile Dental', subject: 'Check-in confirmed for 12:00 PM', snippet: 'We look forward to seeing you today. Please arrive 10 minutes early...', time: '9:05 AM', unread: true, starred: false },
+          { id: 303, sender: 'Alex Rivera', subject: 'Weekend Cedar Ridge trail map', snippet: 'Dropped the updated route in Google Drive—let me know if 8:30 AM works!', time: 'Yesterday', unread: false, starred: true },
+          { id: 304, sender: 'Coach Sam', subject: 'Northside Field 4 change', snippet: 'Practice today moved from Field 2 to Field 4 near the east parking lot.', time: '10:40 AM', unread: true, starred: false }
+        ],
+        emailFilter: 'all', // 'all' | 'unread' | 'starred'
+        driveFiles: [
+          { id: 401, name: 'Family Meal Plan — July', type: 'Doc', color: '#4285F4', updated: 'Edited 2h ago', owner: 'You', pinned: true, preview: 'Weekly dinner menu paired with Google Keep shopping list. Includes quick 20-minute weeknight ideas and Zoe’s snack prep.' },
+          { id: 402, name: 'Household Budget 2026', type: 'Sheet', color: '#34A853', updated: 'Edited yesterday', owner: 'Alex & You', pinned: true, preview: 'Monthly categories: Groceries ($640/$750), Utilities ($185), Soccer & Activities ($120), Weekend Travel ($290).' },
+          { id: 403, name: 'Cedar Ridge Trip Itinerary', type: 'Doc', color: '#4285F4', updated: 'Edited 3d ago', owner: 'Alex Rivera', pinned: false, preview: 'Saturday 8:30 AM departure • Trailhead parking lot B • Lunch picnic near the overlook • Campfire reservations at 5 PM.' },
+          { id: 404, name: 'Backyard Deck Ideas', type: 'Slides', color: '#FBBC04', updated: 'Edited 1w ago', owner: 'You', pinned: false, preview: '8 slides comparing string light layouts, cedar planter boxes, and weatherproof outdoor seating options.' }
+        ],
+        calendarEvents: [
+          { id: 1, time: 'All Day', title: 'Spirit Week - Pajama Day', color: '#A142F4', location: 'Oakridge Elementary', meet: null },
+          { id: 2, time: '12 – 1 PM', title: 'Dentist appointment', color: '#34A853', location: 'Bright Smile Dental • Downtown', meet: null },
+          { id: 3, time: '2:30 – 3 PM', title: 'Alex & Sam trip sync', color: '#4285F4', location: 'Google Meet', meet: { code: 'cdr-rdge-pln', inMin: 18 } },
+          { id: 4, time: '4 – 5:30 PM', title: 'Zoe soccer practice', color: '#EA4335', location: 'Northside Community Fields • Field 4', meet: null }
+        ],
+        home: {
+          scene: 'Normal',
+          thermostat: 71,
+          thermostatMode: 'Cool',
+          frontDoorLocked: true,
+          garageClosed: true,
+          lights: [
+            { id: 'kitchen', name: 'Kitchen Lights', room: 'Kitchen', on: true, brightness: 80 },
+            { id: 'living', name: 'Living Room Lamp', room: 'Living Room', on: true, brightness: 55 },
+            { id: 'porch', name: 'Front Porch', room: 'Entryway', on: false, brightness: 40 },
+            { id: 'bedroom', name: 'Bedroom Ceiling', room: 'Bedroom', on: false, brightness: 25 }
+          ]
+        },
+        timers: [
+          // active timers: { id, label, totalSec, remainingSec, running, done }
+        ],
+        alarms: [
+          { id: 501, time: '7:00 AM', label: 'Weekday Wake-Up', days: 'Mon–Fri', enabled: true },
+          { id: 502, time: '3:30 PM', label: 'Leave for Soccer', days: 'Tue, Thu', enabled: true },
+          { id: 503, time: '8:30 AM', label: 'Saturday Hike', days: 'Sat', enabled: false }
+        ],
+        updatedAt: null
+      };
+    }
+
+    function createDefaultSecrets() {
+      return {
+        gistToken: '',
+        gistId: '',
+        gistAutoPull: false,
+        geminiApiKey: '',
+        weatherApiKey: '',
+        weatherLocation: '',
+        weatherUnit: 'F', // 'F' | 'C'
+        geminiModel: 'gemini-3.5-flash-lite',
+        geminiShareContext: true,
+        googleClientId: '',
+        lastSyncLabel: 'Not synced yet',
+        lastSyncAt: null
+      };
+    }
+
+    // Live data stays strictly in memory (never written to Gist sync or JSON exports).
+    const liveData = {
+      weather: loadWeatherCache(),
+      weatherStatus: 'demo', // 'demo' | 'loading' | 'live' | 'error'
+      weatherError: '',
+      googleStatus: 'disconnected', // 'disconnected' | 'connecting' | 'connected' | 'expired' | 'error'
+      googleError: '',
+      googleLastSync: null,
+      calendar: null,
+      gmail: null,
+      tasks: null,
+      drive: null
+    };
+    let googleAccessToken = null;
+    let googleTokenExpiresAt = 0;
+    let googleTokenClient = null;
+    let geminiHistory = [];
+    let geminiPending = false;
+
+    function loadWeatherCache() {
+      try {
+        const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveWeatherCache(data) {
+      try {
+        if (data) localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(data));
+      } catch {}
+    }
+
+    function isGoogleConnected() {
+      return Boolean(googleAccessToken && Date.now() < googleTokenExpiresAt);
+    }
+
+    function getCalendarEvents() {
+      return isGoogleConnected() && Array.isArray(liveData.calendar) ? liveData.calendar : state.calendarEvents;
+    }
+
+    function getEmails() {
+      return isGoogleConnected() && Array.isArray(liveData.gmail) ? liveData.gmail : state.emails;
+    }
+
+    function getTasks() {
+      return isGoogleConnected() && Array.isArray(liveData.tasks) ? liveData.tasks : state.tasks;
+    }
+
+    function getDriveFiles() {
+      return isGoogleConnected() && Array.isArray(liveData.drive) ? liveData.drive : state.driveFiles;
+    }
+
+    function loadSecrets() {
+      try {
+        const raw = localStorage.getItem(LOCAL_SECRETS_KEY);
+        if (!raw) return createDefaultSecrets();
+        const parsed = { ...createDefaultSecrets(), ...JSON.parse(raw) };
+        if (parsed.geminiModel === 'gemini-2.5-flash') {
+          parsed.geminiModel = 'gemini-3.5-flash-lite';
+        }
+        return parsed;
+      } catch {
+        return createDefaultSecrets();
+      }
+    }
+
+    function saveSecrets() {
+      try {
+        localStorage.setItem(LOCAL_SECRETS_KEY, JSON.stringify(localSecrets));
+      } catch (e) {
+        // Ignore storage quota errors in restricted frames
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let localSecrets = loadSecrets();
+    let undoSnapshot = null;
+    let toastTimer = null;
+    let ambientSceneIndex = 0;
+    let ambientCycleTimer = null;
+    let idleTimer = null;
+    let wakeLockSentinel = null;
+    let selectedEmailId = null;
+
+    function saveState(touchTimestamp = true) {
+      if (touchTimestamp) {
+        state.updatedAt = new Date().toISOString();
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors in restricted frames
+      }
+    }
+
+    /* =====================================================================
+       2. THEME, TOAST, ESCAPE & AUDIO CHIME HELPERS
+    ====================================================================== */
+    function applyTheme() {
+      const t = THEMES[state.theme] || THEMES.blue;
+      document.documentElement.style.setProperty('--accent', t.accent);
+      document.documentElement.style.setProperty('--accent-soft', t.soft);
+      document.documentElement.style.setProperty('--accent-dark', t.dark);
+    }
+
+    function setTheme(themeKey) {
+      if (!THEMES[themeKey]) return;
+      state.theme = themeKey;
+      applyTheme();
+      saveState();
+      renderActiveView();
+      showToast(`Accent changed to ${THEMES[themeKey].name}`);
+    }
+
+    function showToast(msg, onUndo = null) {
+      const wrap = document.getElementById('toastWrap');
+      const text = document.getElementById('toastMsg');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      text.textContent = msg;
+      if (onUndo) {
+        undoBtn.classList.remove('hidden');
+        undoBtn.onclick = () => {
+          onUndo();
+          wrap.classList.add('hidden');
+        };
+      } else {
+        undoBtn.classList.add('hidden');
+        undoBtn.onclick = null;
+      }
+      wrap.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => wrap.classList.add('hidden'), onUndo ? 4500 : 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      const h = Math.floor(m / 60);
+      if (h > 0) return `${h}:${String(m % 60).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.55);
+        });
+      } catch {
+        // Silent if browser blocks audio
+      }
+    }
+
+    /* =====================================================================
+       3. CLOCK, TIMERS & MUSIC TICKER
+    ====================================================================== */
+    function updateClockAndDate() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      const h12 = h % 12 || 12;
+      const timeStr = state.showSeconds ? `${h12}:${m}:${s}` : `${h12}:${m}`;
+      document.getElementById('liveClock').textContent = timeStr;
+      document.getElementById('ambientClock').textContent = timeStr;
+
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const fullDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const fullMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      const dockCal = document.getElementById('dockCalNum');
+      if (state.useLiveDate) {
+        dockCal.textContent = now.getDate();
+        document.getElementById('ambientDate').textContent = `${fullDays[now.getDay()]}, ${fullMonths[now.getMonth()]} ${now.getDate()}`;
+      } else {
+        dockCal.textContent = '14';
+        document.getElementById('ambientDate').textContent = 'Wednesday, July 14';
+      }
+
+      const nextEv = getCalendarEvents().find(e => e.time !== 'All Day') || getCalendarEvents()[0];
+      document.getElementById('ambientNextEvent').textContent = nextEv
+        ? `Next: ${nextEv.title} • ${nextEv.time}`
+        : 'No upcoming events today';
+    }
+
+    function updateHeaderBadges() {
+      const unread = getEmails().filter(e => e.unread).length;
+      const badge = document.getElementById('dockUnreadBadge');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const runningOrDone = state.timers.find(t => t.done) || state.timers.find(t => t.running);
+      const pill = document.getElementById('headerTimerPill');
+      const ambPill = document.getElementById('ambientTimerPill');
+      if (runningOrDone) {
+        const label = runningOrDone.done ? `${runningOrDone.label}: Done!` : `${runningOrDone.label} • ${formatMMSS(runningOrDone.remainingSec)}`;
+        document.getElementById('headerTimerText').textContent = label;
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        pill.classList.toggle('timer-ring-alert', !!runningOrDone.done);
+        ambPill.textContent = `⏱ ${label}`;
+        ambPill.classList.remove('hidden');
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex', 'timer-ring-alert');
+        ambPill.classList.add('hidden');
+      }
+    }
+
+    setInterval(() => {
+      updateClockAndDate();
+
+      let timersChanged = false;
+      state.timers.forEach(t => {
+        if (t.running && !t.done) {
+          t.remainingSec -= 1;
+          timersChanged = true;
+          if (t.remainingSec <= 0) {
+            t.remainingSec = 0;
+            t.running = false;
+            t.done = true;
+            playChime();
+            showToast(`Timer done: ${t.label}!`);
+          }
+        }
+      });
+
+      if (timersChanged) {
+        saveState();
+        updateHeaderBadges();
+        // Fast in-place update for timer displays to avoid rebuilding inputs
+        state.timers.forEach(t => {
+          const el = document.getElementById(`timer-val-${t.id}`);
+          const bar = document.getElementById(`timer-bar-${t.id}`);
+          if (el) el.textContent = t.done ? 'DONE' : formatMMSS(t.remainingSec);
+          if (bar) bar.style.width = `${Math.max(0, (t.remainingSec / t.totalSec) * 100)}%`;
+        });
+        if (state.activeView === 'timers' && state.timers.some(t => t.done)) {
+          renderActiveView();
+        }
+      }
+
+      if (state.music.isPlaying) {
+        const tr = TRACKS[state.music.trackIndex];
+        state.music.progressSec += 1;
+        if (state.music.progressSec >= tr.duration) {
+          state.music.trackIndex = (state.music.trackIndex + 1) % TRACKS.length;
+          state.music.progressSec = 0;
+          if (state.activeView === 'home' || state.activeView === 'smarthome') renderActiveView();
+        } else {
+          const progEl = document.getElementById('musicProgBar');
+          const curEl = document.getElementById('musicCurTime');
+          if (progEl) progEl.style.width = `${(state.music.progressSec / tr.duration) * 100}%`;
+          if (curEl) curEl.textContent = formatMMSS(state.music.progressSec);
+        }
+      }
+    }, 1000);
+
+    /* =====================================================================
+       4. VIEW ROUTING
+    ====================================================================== */
+    const VIEW_LABELS = {
+      home: 'Hub Home',
+      workspace: 'Google Workspace',
+      calendar: 'Google Calendar',
+      keep: 'Google Keep & Lists',
+      smarthome: 'Home & Media',
+      timers: 'Timers & Alarms',
+      settings: 'Hub Settings'
+    };
+
+    function switchView(viewName) {
+      if (!VIEW_LABELS[viewName]) viewName = 'home';
+      state.activeView = viewName;
+      saveState();
+      document.getElementById('headerViewLabel').textContent = VIEW_LABELS[viewName];
+      document.querySelectorAll('.dock-btn[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      const container = document.getElementById('viewContainer');
+      const renderers = {
+        home: renderHomeView,
+        workspace: renderWorkspaceView,
+        calendar: renderCalendarView,
+        keep: renderKeepView,
+        smarthome: renderSmartHomeView,
+        timers: renderTimersView,
+        settings: renderSettingsView
+      };
+      container.innerHTML = `<div class="view-enter flex-1 flex flex-col gap-4">${(renderers[state.activeView] || renderHomeView)()}</div>`;
+      updateHeaderBadges();
+    }
+
+    /* =====================================================================
+       5. HUB HOME (BENTO OVERVIEW)
+    ====================================================================== */
+    function renderHomeView() {
+      const now = new Date();
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const calTop = state.useLiveDate ? `${days[now.getDay()]} ${months[now.getMonth()]}` : 'WED JUL';
+      const calDay = state.useLiveDate ? now.getDate() : '14';
+
+      const unreadCount = getEmails().filter(e => e.unread).length;
+      const openTasks = getTasks().filter(t => !t.done);
+      const isLiveGoogle = isGoogleConnected();
+      const checkedShopping = state.shoppingItems.filter(i => i.checked).length;
+      const tr = TRACKS[state.music.trackIndex];
+      const kitchenLight = state.home.lights[0];
+
+      return `
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <!-- LEFT COLUMN: GEMINI ASSISTANT + QUICK KITCHEN TIMER STRIP -->
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <section class="flex-1 bg-hubCard border border-hubBorder rounded-[26px] p-4 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+              <div class="pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide accent-soft-bg px-2.5 py-0.5 rounded-full">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z" />
+                    </svg>
+                    Gemini
+                  </span>
+                  <button onclick="editUserName()" class="text-xs text-zinc-400 hover:text-zinc-200 underline decoration-dotted cursor-pointer">Edit name</button>
+                </div>
+
+                <h1 class="text-2xl font-semibold leading-snug tracking-tight text-zinc-100">
+                  Hey ${escapeHtml(state.userName)},<br />
+                  want help with<br />
+                  <span class="accent-text font-bold">dinner tonight?</span>
+                </h1>
+              </div>
+
+              <div class="relative z-10 flex flex-col gap-2.5 my-3">
+                <button onclick="openRecipeModal()" class="w-full text-left rounded-[20px] bg-gradient-to-r from-[#236B6B] to-[#2B8282] hover:brightness-110 p-3 flex items-center justify-between gap-3 transition active:scale-[0.99] shadow-lg cursor-pointer group">
+                  <div class="min-w-0">
+                    <p class="text-[10px] font-medium text-teal-100/80 mb-0.5">2 hours ago</p>
+                    <h2 class="text-[15px] font-semibold text-white leading-tight">Healthy Snack<br/>Recipes</h2>
+                  </div>
+                  <div class="w-14 h-14 rounded-xl bg-white/95 p-1 shadow shrink-0 group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                      <circle cx="40" cy="40" r="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+                      <circle cx="40" cy="40" r="28" fill="#FEF3C7" />
+                      <path d="M42 16 C56 16, 64 26, 62 36 L42 36 Z" fill="#65A30D" />
+                      <path d="M44 19 C54 19, 60 27, 58 34 L44 34 Z" fill="#BEF264" />
+                      <rect x="20" y="22" width="16" height="14" rx="4" fill="#F97316" />
+                      <circle cx="50" cy="50" r="12" fill="#9333EA" opacity="0.85" />
+                      <circle cx="30" cy="52" r="11" fill="#16A34A" opacity="0.85" />
+                    </svg>
+                  </div>
+                </button>
+
+                <button onclick="openOutdoorModal()" class="w-full text-left rounded-[20px] bg-gradient-to-r from-[#26466D] to-[#2F5785] hover:brightness-110 p-2.5 flex items-center justify-between gap-3 transition active:scale-[0.99] shadow-lg cursor-pointer group">
+                  <div class="pl-0.5">
+                    <h3 class="text-sm font-semibold text-blue-50 leading-snug">Weekend Outdoor Plan</h3>
+                    <p class="text-[11px] text-blue-200/75">Maps • Cedar Ridge Loop</p>
+                  </div>
+                  <div class="w-12 h-10 rounded-xl bg-[#16273D] overflow-hidden shrink-0 border border-white/10">
+                    <svg viewBox="0 0 64 56" class="w-full h-full">
+                      <rect width="64" height="56" fill="#172554" />
+                      <polygon points="0,44 20,18 40,44" fill="#1E3A8A" />
+                      <polygon points="24,44 44,22 64,44" fill="#1D4ED8" />
+                      <path d="M32 28 C36 34, 38 39, 32 43 C26 39, 28 34, 32 28 Z" fill="#F97316" />
+                      <path d="M32 33 C34 36, 35 39, 32 42 C29 39, 30 36, 32 33 Z" fill="#FACC15" />
+                    </svg>
+                  </div>
+                </button>
+              </div>
+
+              <form onsubmit="handleQuickGeminiSubmit(event)" class="relative z-10">
+                <div class="flex items-center gap-2 bg-[#141618] border border-white/10 accent-border rounded-full px-3.5 py-1.5 transition">
+                  <svg class="w-4 h-4 accent-text shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z" />
+                  </svg>
+                  <input id="quickGeminiInput" type="text" placeholder="Ask Gemini..." class="w-full bg-transparent text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none" />
+                  <button type="submit" class="w-7 h-7 rounded-full accent-bg flex items-center justify-center shrink-0 hover:brightness-110 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Compact Quick Kitchen Timer Card -->
+            <section class="bg-hubCard border border-hubBorder rounded-[22px] p-3.5 shadow-xl">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <span class="text-xs font-semibold text-zinc-300">Quick Timers</span>
+                </div>
+                <button onclick="switchView('timers')" class="text-[11px] font-medium accent-text hover:underline cursor-pointer">All timers →</button>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <button onclick="startQuickTimer(1, 'Steep Tea')" class="py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 hover:text-amber-200 text-xs font-semibold transition cursor-pointer">1m</button>
+                <button onclick="startQuickTimer(5, 'Quick Timer')" class="py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 hover:text-amber-200 text-xs font-semibold transition cursor-pointer">5m</button>
+                <button onclick="startQuickTimer(10, 'Pasta')" class="py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 hover:text-amber-200 text-xs font-semibold transition cursor-pointer">10m</button>
+                <button onclick="startQuickTimer(15, 'Oven')" class="py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 hover:text-amber-200 text-xs font-semibold transition cursor-pointer">15m</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT 8-COLUMN BENTO -->
+          <div class="lg:col-span-8 flex flex-col gap-3">
+
+            <!-- ROW 1: MEDIA (Google TV / YouTube Music Tabs) + KEEP SHOPPING -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <section class="md:col-span-7 bg-hubCard border border-hubBorder rounded-[26px] p-3.5 flex flex-col justify-between shadow-xl">
+                <div class="flex items-center justify-between mb-2 gap-2">
+                  <div class="flex items-center gap-1 bg-black/30 p-1 rounded-full border border-white/5">
+                    <button onclick="setMediaTab('tv')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${state.mediaTab === 'tv' ? 'accent-bg' : 'text-zinc-400 hover:text-white'}">Google TV</button>
+                    <button onclick="setMediaTab('music')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${state.mediaTab === 'music' ? 'bg-[#FF0000] text-white' : 'text-zinc-400 hover:text-white'}">YouTube Music</button>
+                  </div>
+                  <span class="text-[11px] text-zinc-400 flex items-center gap-1.5 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full ${state.isTvPlaying || state.music.isPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-500'}"></span>
+                    ${state.mediaTab === 'tv' ? 'Living Room TV' : 'Kitchen Speaker'}
+                  </span>
+                </div>
+
+                ${state.mediaTab === 'tv' ? `
+                  <div onclick="toggleTvPlayback()" class="relative w-full h-[142px] rounded-[18px] overflow-hidden cursor-pointer group border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#31102F]"></div>
+                    <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full opacity-90">
+                      <defs><radialGradient id="mG" cx="72%" cy="32%" r="45%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0"/></radialGradient></defs>
+                      <rect width="400" height="180" fill="url(#mG)" />
+                      <path d="M270 180 L270 72 L282 44 L294 72 L294 180 Z" fill="#090D16" opacity="0.7" />
+                      <circle cx="282" cy="84" r="5" fill="#FDE047" opacity="0.75" />
+                      <circle cx="155" cy="64" r="16" fill="#0B0F19" />
+                      <path d="M124 180 C126 118, 136 92, 155 92 C174 92, 184 118, 188 180 Z" fill="#0B0F19" />
+                      <path d="M145 92 L155 112 L165 92" fill="none" stroke="#38BDF8" stroke-width="2.5" />
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <div class="w-11 h-11 rounded-full ${state.isTvPlaying ? 'bg-[#FF0000] border-[#FF0000]' : 'bg-white/20 border-white/30'} backdrop-blur-md border flex items-center justify-center text-white group-hover:scale-110 transition-all shadow-xl">
+                        ${state.isTvPlaying
+                          ? '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+                          : '<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}
+                      </div>
+                    </div>
+                    <div class="absolute bottom-3 left-3.5 right-3.5">
+                      <span class="text-[10px] font-bold uppercase tracking-widest text-[#FACC15]">GOOGLE TV ORIGINAL</span>
+                      <h3 class="text-lg font-extrabold tracking-tight text-white leading-tight">THE BAKER STREET FILES</h3>
+                      <p class="text-[11px] text-zinc-300">${state.isTvPlaying ? 'Playing on Pixel Tablet • S1 E4' : 'S1 E4 • 24m remaining • Tap to resume'}</p>
+                      <div class="w-full h-1 bg-white/20 rounded-full mt-2 overflow-hidden"><div class="w-3/5 h-full bg-[#4285F4] rounded-full"></div></div>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="h-[142px] rounded-[18px] bg-gradient-to-br ${tr.color} p-3.5 flex flex-col justify-between border border-white/10 relative overflow-hidden">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-white/75">Now Playing</span>
+                        <h3 class="text-lg font-bold text-white truncate">${escapeHtml(tr.title)}</h3>
+                        <p class="text-xs text-white/80 truncate">${escapeHtml(tr.artist)}</p>
+                      </div>
+                      <button onclick="switchView('smarthome')" class="text-[10px] font-semibold bg-black/25 hover:bg-black/40 px-2.5 py-1 rounded-full text-white shrink-0 cursor-pointer">Open</button>
+                    </div>
+                    <div>
+                      <div class="w-full h-1.5 bg-black/25 rounded-full overflow-hidden mb-1.5">
+                        <div id="musicProgBar" class="h-full bg-white rounded-full transition-all" style="width:${(state.music.progressSec / tr.duration) * 100}%"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-[10px] text-white/80 tabular-nums mb-2">
+                        <span id="musicCurTime">${formatMMSS(state.music.progressSec)}</span>
+                        <span>${formatMMSS(tr.duration)}</span>
+                      </div>
+                      <div class="flex items-center justify-center gap-4">
+                        <button onclick="skipTrack(-1)" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 flex items-center justify-center text-white cursor-pointer">
+                          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                        </button>
+                        <button onclick="toggleMusicPlay()" class="w-10 h-10 rounded-full bg-white text-black hover:scale-105 transition flex items-center justify-center shadow cursor-pointer">
+                          ${state.music.isPlaying
+                            ? '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+                            : '<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}
+                        </button>
+                        <button onclick="skipTrack(1)" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 flex items-center justify-center text-white cursor-pointer">
+                          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `}
+              </section>
+
+              <!-- Keep Shopping List -->
+              <section class="md:col-span-5 bg-hubCard border border-hubBorder rounded-[26px] p-3.5 flex flex-col justify-between shadow-xl">
+                <div class="flex-1 flex flex-col min-h-0">
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#FBBC04]"></span>
+                      <h2 class="text-xs font-semibold text-zinc-200">Shopping list</h2>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      ${checkedShopping > 0 ? `<button onclick="clearCheckedShopping()" class="text-[10px] font-semibold text-amber-300 hover:underline cursor-pointer">Clear (${checkedShopping})</button>` : ''}
+                      <button onclick="switchView('keep')" class="text-[10px] font-semibold text-[#FDE293] bg-[#FBBC04]/15 px-2 py-0.5 rounded-full cursor-pointer">Keep</button>
+                    </div>
+                  </div>
+
+                  <ul class="space-y-1 max-h-[150px] overflow-y-auto custom-scroll pr-1">
+                    ${state.shoppingItems.map(item => `
+                      <li class="flex items-center justify-between gap-2 group py-0.5">
+                        <button onclick="toggleShoppingItem(${item.id})" class="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer">
+                          <span class="w-4 h-4 rounded-[5px] border shrink-0 flex items-center justify-center transition ${item.checked ? 'bg-[#FBBC04] border-[#FBBC04] text-black' : 'border-zinc-500 group-hover:border-[#FBBC04]'}">
+                            ${item.checked ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                          </span>
+                          <span class="text-[13px] leading-snug truncate ${item.checked ? 'line-through text-zinc-500' : 'text-zinc-100'}">${escapeHtml(item.text)}</span>
+                        </button>
+                        <button onclick="deleteShoppingItem(${item.id})" title="Remove item" class="opacity-0 group-hover:opacity-100 text-zinc-500 hover:text-red-300 text-xs px-1 transition cursor-pointer">✕</button>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <form onsubmit="addShoppingItem(event)" class="mt-2 pt-1.5 border-t border-white/5 flex items-center gap-2">
+                  <input id="newShoppingInput" type="text" placeholder="+ Add item..." class="w-full bg-transparent text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none" />
+                  <button type="submit" class="text-xs font-semibold text-[#FDE293] hover:text-white px-2 py-0.5 rounded-lg hover:bg-white/5 cursor-pointer">Add</button>
+                </form>
+              </section>
+            </div>
+
+            <!-- ROW 2 (NEW!): GMAIL PRIORITY + GOOGLE TASKS + GOOGLE HOME QUICK CONTROLS -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <!-- Gmail Priority Card -->
+              <section class="md:col-span-4 bg-hubCard border border-hubBorder rounded-[22px] p-3.5 flex flex-col justify-between shadow-xl">
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-[#EA4335]"></span>
+                      <h2 class="text-xs font-semibold text-zinc-200">Gmail</h2>
+                      ${unreadCount > 0 ? `<span class="text-[10px] font-bold bg-[#EA4335]/20 text-red-300 px-1.5 py-0.5 rounded-full">${unreadCount} new</span>` : ''}
+                      ${isLiveGoogle ? `<span class="text-[9px] font-bold bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded-full">Live</span>` : ''}
+                    </div>
+                    <button onclick="switchView('workspace')" class="text-[11px] accent-text hover:underline cursor-pointer">Inbox</button>
+                  </div>
+                  <div class="space-y-1">
+                    ${getEmails().slice(0, 2).map(em => `
+                      <button onclick="openEmailQuick('${escapeHtml(String(em.id))}')" class="w-full text-left p-1.5 -mx-1 rounded-xl hover:bg-white/5 transition cursor-pointer">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs truncate ${em.unread ? 'font-bold text-white' : 'font-medium text-zinc-400'}">${escapeHtml(em.sender)}</span>
+                          <span class="text-[10px] text-zinc-500 shrink-0">${escapeHtml(em.time)}</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 truncate mt-0.5">${escapeHtml(em.subject)}</p>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <!-- Google Tasks Card -->
+              <section class="md:col-span-4 bg-hubCard border border-hubBorder rounded-[22px] p-3.5 flex flex-col justify-between shadow-xl">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-[#4285F4]"></span>
+                      <h2 class="text-xs font-semibold text-zinc-200">Tasks</h2>
+                      ${isLiveGoogle ? `<span class="text-[9px] font-bold bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded-full">Live</span>` : ''}
+                    </div>
+                    <button onclick="switchView('workspace')" class="text-[11px] accent-text hover:underline cursor-pointer">${openTasks.length} left</button>
+                  </div>
+                  <ul class="space-y-1.5">
+                    ${getTasks().slice(0, 3).map(tk => `
+                      <li>
+                        <button onclick="toggleTask('${escapeHtml(String(tk.id))}')" class="w-full flex items-center gap-2 text-left py-0.5 group cursor-pointer">
+                          <span class="w-4 h-4 rounded-full border shrink-0 flex items-center justify-center transition ${tk.done ? 'bg-[#4285F4] border-[#4285F4] text-white' : 'border-zinc-500 group-hover:border-[#4285F4]'}">
+                            ${tk.done ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>' : ''}
+                          </span>
+                          <span class="text-xs truncate flex-1 ${tk.done ? 'line-through text-zinc-500' : 'text-zinc-200'}">${escapeHtml(tk.title)}</span>
+                        </button>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </section>
+
+              <!-- Interactive Google Home Quick Controls -->
+              <section class="md:col-span-4 bg-hubCard border border-hubBorder rounded-[22px] p-3.5 flex flex-col justify-between shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#34A853]"></span>
+                    <h2 class="text-xs font-semibold text-zinc-200">Google Home</h2>
+                  </div>
+                  <button onclick="switchView('smarthome')" class="text-[11px] accent-text hover:underline cursor-pointer">Controls</button>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between bg-black/20 rounded-xl px-2.5 py-1.5 border border-white/5">
+                    <div>
+                      <div class="text-xs font-semibold text-zinc-100">Kitchen Lights</div>
+                      <div class="text-[10px] text-zinc-400">${kitchenLight.on ? `On • ${kitchenLight.brightness}%` : 'Off'}</div>
+                    </div>
+                    <button onclick="toggleLight('kitchen')" class="toggle-switch ${kitchenLight.on ? 'on' : ''}" aria-label="Toggle Kitchen Lights"></button>
+                  </div>
+                  <div class="flex items-center justify-between bg-black/20 rounded-xl px-2.5 py-1.5 border border-white/5">
+                    <span class="text-xs text-zinc-300">Nest <strong class="text-white tabular-nums">${state.home.thermostat}°</strong></span>
+                    <div class="flex items-center gap-1">
+                      <button onclick="adjustTemp(-1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">−</button>
+                      <button onclick="adjustTemp(1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">+</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- ROW 3: GOOGLE CALENDAR + MEET -->
+            <section class="flex-1 bg-hubCard border border-hubBorder rounded-[26px] p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-xl">
+              <div onclick="toggleCalendarDateMode()" title="Tap to switch between Demo Date & Live Date" class="sm:w-1/4 flex flex-col items-center justify-center text-center sm:border-r border-white/10 sm:pr-4 cursor-pointer group">
+                <span class="text-xs font-bold tracking-widest uppercase text-zinc-400 group-hover:text-white transition">${calTop}</span>
+                <span class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-none my-1 tabular-nums">${calDay}</span>
+                <span class="text-[10px] text-zinc-500 group-hover:text-zinc-300">${state.useLiveDate ? 'Live date' : 'Tap for live'}</span>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-zinc-400">Today’s Schedule</span>
+                    ${isLiveGoogle ? `<span class="text-[9px] font-bold bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded-full">Live</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="switchView('calendar')" class="text-[11px] text-zinc-400 hover:text-white cursor-pointer">Full view</button>
+                    <button onclick="openAddEventModal()" class="text-xs font-medium accent-soft-bg px-2.5 py-0.5 rounded-full hover:brightness-110 transition cursor-pointer">+ Add event</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  ${getCalendarEvents().length === 0 ? `<div class="col-span-2 text-xs text-zinc-500 py-3 text-center">No events scheduled for today.</div>` : getCalendarEvents().slice(0, 4).map(ev => `
+                    <div onclick="inspectCalendarEvent('${escapeHtml(String(ev.id))}')" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.04] transition cursor-pointer min-w-0">
+                      <div class="w-1 self-stretch rounded-full shrink-0" style="background-color:${ev.color}"></div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-[10px] font-medium text-zinc-400">${escapeHtml(ev.time)}</span>
+                          ${ev.meet ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${ev.meet.inMin != null ? `Meet · ${ev.meet.inMin}m` : 'Meet'}</span>` : ''}
+                        </div>
+                        <p class="text-xs sm:text-[13px] font-semibold text-zinc-100 truncate">${escapeHtml(ev.title)}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       6. WORKSPACE VIEW (GMAIL + TASKS + DRIVE)
+    ====================================================================== */
+    function renderWorkspaceView() {
+      const emails = getEmails();
+      const tasks = getTasks();
+      const isLiveGoogle = isGoogleConnected();
+      const filteredEmails = emails.filter(e => {
+        if (state.emailFilter === 'unread') return e.unread;
+        if (state.emailFilter === 'starred') return e.starred;
+        return true;
+      });
+      const activeEmail = emails.find(e => String(e.id) === String(selectedEmailId)) || filteredEmails[0] || null;
+      const sortedFiles = [...getDriveFiles()].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+      return `
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- GMAIL INBOX (7 cols) -->
+          <section class="lg:col-span-7 bg-hubCard border border-hubBorder rounded-[28px] p-5 flex flex-col shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-[#EA4335]"></span>
+                <h2 class="text-lg font-bold text-white">Gmail Priority Inbox</h2>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isLiveGoogle ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-zinc-400'}">${isLiveGoogle ? 'Live' : 'Demo'}</span>
+              </div>
+              <div class="flex items-center gap-1 bg-black/30 p-1 rounded-full border border-white/5">
+                ${['all', 'unread', 'starred'].map(f => `
+                  <button onclick="setEmailFilter('${f}')" class="px-3 py-1 rounded-full text-xs font-semibold capitalize transition cursor-pointer ${state.emailFilter === f ? 'accent-bg' : 'text-zinc-400 hover:text-white'}">${f}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2 mb-4 max-h-56 overflow-y-auto custom-scroll pr-1">
+              ${filteredEmails.length === 0 ? `<p class="text-xs text-zinc-500 py-6 text-center">No emails match this filter.</p>` : filteredEmails.map(em => `
+                <div onclick="selectEmail('${escapeHtml(String(em.id))}')" class="flex items-start gap-3 p-3 rounded-2xl border transition cursor-pointer ${activeEmail && String(activeEmail.id) === String(em.id) ? 'bg-white/[0.08] border-white/20' : 'bg-black/20 border-white/5 hover:bg-white/[0.04]'}">
+                  <button onclick="event.stopPropagation(); toggleEmailStar('${escapeHtml(String(em.id))}')" class="text-sm mt-0.5 cursor-pointer ${em.starred ? 'text-amber-400' : 'text-zinc-600 hover:text-zinc-400'}">${em.starred ? '★' : '☆'}</button>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm truncate ${em.unread ? 'font-bold text-white' : 'font-medium text-zinc-300'}">${escapeHtml(em.sender)}</span>
+                      <span class="text-[11px] text-zinc-500 shrink-0">${escapeHtml(em.time)}</span>
+                    </div>
+                    <div class="text-xs font-medium text-zinc-200 truncate">${escapeHtml(em.subject)}</div>
+                    <div class="text-[11px] text-zinc-400 truncate mt-0.5">${escapeHtml(em.snippet)}</div>
+                  </div>
+                  ${em.unread ? '<span class="w-2 h-2 rounded-full bg-[#4285F4] mt-2 shrink-0"></span>' : ''}
+                </div>
+              `).join('')}
+            </div>
+
+            ${activeEmail ? `
+              <div class="mt-auto bg-black/25 border border-white/10 rounded-2xl p-4">
+                <div class="flex items-start justify-between gap-3 mb-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-white">${escapeHtml(activeEmail.subject)}</div>
+                    <div class="text-xs text-zinc-400">From ${escapeHtml(activeEmail.sender)} • ${escapeHtml(activeEmail.time)}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${isLiveGoogle ? `<a href="https://mail.google.com/mail/u/0/#inbox/${encodeURIComponent(activeEmail.id)}" target="_blank" rel="noopener" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200">Open ↗</a>` : ''}
+                    <button onclick="toggleEmailRead('${escapeHtml(String(activeEmail.id))}')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 cursor-pointer">
+                      Mark ${activeEmail.unread ? 'read' : 'unread'}
+                    </button>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-3">${escapeHtml(activeEmail.snippet)}</p>
+                <form onsubmit="sendQuickReply(event, '${escapeHtml(activeEmail.sender)}')" class="flex gap-2">
+                  <input id="replyDraftInput" type="text" placeholder="Quick reply draft..." class="flex-1 bg-[#16181C] border border-white/10 rounded-full px-3.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#8AB4F8]" />
+                  <button type="submit" class="px-4 py-1.5 rounded-full accent-bg text-xs font-semibold cursor-pointer">Save Draft</button>
+                </form>
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- RIGHT: TASKS + DRIVE (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <!-- Google Tasks -->
+            <section class="bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#4285F4]"></span>
+                  <h2 class="text-base font-bold text-white">Google Tasks</h2>
+                  ${isLiveGoogle ? `<span class="text-[9px] font-bold bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded-full">Live</span>` : ''}
+                </div>
+                <span class="text-xs text-zinc-400">${tasks.filter(t => !t.done).length} active</span>
+              </div>
+              <ul class="space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1 mb-3">
+                ${tasks.length === 0 ? `<li class="text-xs text-zinc-500 py-4 text-center">All caught up!</li>` : tasks.map(tk => `
+                  <li class="flex items-center gap-2.5 p-2 rounded-xl bg-black/20 border border-white/5 group">
+                    <button onclick="toggleTask('${escapeHtml(String(tk.id))}')" class="w-4 h-4 rounded-full border shrink-0 flex items-center justify-center cursor-pointer ${tk.done ? 'bg-[#4285F4] border-[#4285F4] text-white' : 'border-zinc-500'}">
+                      ${tk.done ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>' : ''}
+                    </button>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs sm:text-sm truncate ${tk.done ? 'line-through text-zinc-500' : 'text-zinc-100'}">${escapeHtml(tk.title)}</div>
+                      <div class="text-[10px] ${tk.priority === 'high' && !tk.done ? 'text-amber-300' : 'text-zinc-500'}">${escapeHtml(tk.due)}</div>
+                    </div>
+                    <button onclick="deleteTask('${escapeHtml(String(tk.id))}')" class="opacity-0 group-hover:opacity-100 text-zinc-500 hover:text-red-300 text-xs cursor-pointer">✕</button>
+                  </li>
+                `).join('')}
+              </ul>
+              <form onsubmit="addTask(event)" class="flex gap-2">
+                <input id="newTaskInput" type="text" placeholder="+ Add task..." class="flex-1 bg-black/30 border border-white/10 rounded-full px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#8AB4F8]" />
+                <button type="submit" class="px-4 py-2 rounded-full accent-bg text-xs font-semibold cursor-pointer">Add</button>
+              </form>
+            </section>
+
+            <!-- Google Drive Recent & Pinned -->
+            <section class="flex-1 bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#34A853]"></span>
+                  <h2 class="text-base font-bold text-white">Drive • Recent & Pinned</h2>
+                </div>
+                <span class="text-[10px] uppercase tracking-wider ${isLiveGoogle ? 'text-emerald-300 font-bold' : 'text-zinc-500'}">${isLiveGoogle ? 'Live' : 'Workspace'}</span>
+              </div>
+              <div class="space-y-2">
+                ${sortedFiles.map(f => `
+                  <div onclick="openDrivePreview('${escapeHtml(String(f.id))}')" class="flex items-center gap-3 p-2.5 rounded-2xl bg-black/20 hover:bg-white/[0.06] border border-white/5 transition cursor-pointer">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center text-[10px] font-extrabold text-white shrink-0" style="background:${f.color}33; color:${f.color}; border:1px solid ${f.color}44;">
+                      ${escapeHtml(f.type)}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs sm:text-sm font-semibold text-zinc-100 truncate">${escapeHtml(f.name)}</div>
+                      <div class="text-[10px] text-zinc-400">${escapeHtml(f.owner)} • ${escapeHtml(f.updated)}</div>
+                    </div>
+                    <button onclick="event.stopPropagation(); toggleDrivePin('${escapeHtml(String(f.id))}')" title="${f.pinned ? 'Unpin' : 'Pin file'}" class="text-xs px-2 py-1 rounded-full hover:bg-white/10 cursor-pointer ${f.pinned ? 'text-amber-300' : 'text-zinc-600'}">
+                      ${f.pinned ? '📌' : '📍'}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       7. FULL CALENDAR VIEW
+    ====================================================================== */
+    function renderCalendarView() {
+      const events = getCalendarEvents();
+      const isLiveGoogle = isGoogleConnected();
+      return `
+        <section class="flex-1 bg-hubCard border border-hubBorder rounded-[28px] p-6 shadow-xl flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-2xl font-bold text-white">Google Calendar & Meet</h2>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isLiveGoogle ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-zinc-400'}">${isLiveGoogle ? 'Live' : 'Demo'}</span>
+              </div>
+              <p class="text-xs text-zinc-400 mt-0.5">${isLiveGoogle ? 'Synced live from your primary Google Calendar' : (state.useLiveDate ? 'Synced to your device’s live date' : 'Showing Demo Date (Wed, Jul 14)')}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${isLiveGoogle ? `<button onclick="refreshAllGoogleData()" class="px-3.5 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-300 border border-emerald-400/25 cursor-pointer">Sync now</button>` : `<button onclick="toggleCalendarDateMode()" class="px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 text-xs font-semibold text-zinc-200 border border-white/10 cursor-pointer">Switch to ${state.useLiveDate ? 'Demo Date' : 'Live Date'}</button>`}
+              <button onclick="openAddEventModal()" class="px-4 py-2 rounded-full accent-bg text-xs font-semibold cursor-pointer">+ New Event</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${events.length === 0 ? `<div class="col-span-2 text-sm text-zinc-500 py-10 text-center border border-dashed border-white/10 rounded-2xl">No events scheduled for today.</div>` : events.map(ev => `
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10 flex flex-col justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-12 rounded-full shrink-0" style="background:${ev.color}"></div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-medium text-zinc-400">${escapeHtml(ev.time)}</div>
+                    <div class="text-base font-bold text-white">${escapeHtml(ev.title)}</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">${escapeHtml(ev.location || 'Google Calendar')}</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
+                  ${ev.meet
+                    ? `<button onclick="openMeetModal('${escapeHtml(String(ev.id))}')" class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold cursor-pointer">${ev.meet.inMin != null ? `Join Meet (${ev.meet.inMin}m)` : 'Join Meet'}</button>`
+                    : `<span class="text-[11px] text-zinc-500">In-person / Reminder</span>`
+                  }
+                  <button onclick="deleteCalendarEvent('${escapeHtml(String(ev.id))}')" class="text-xs text-red-300/80 hover:text-red-300 px-2 py-1 cursor-pointer">Remove</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       8. KEEP & LISTS VIEW
+    ====================================================================== */
+    function renderKeepView() {
+      const checkedCount = state.shoppingItems.filter(i => i.checked).length;
+      return `
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="lg:col-span-5 bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#FBBC04]"></span>
+                <h2 class="text-lg font-bold text-white">Shopping List</h2>
+              </div>
+              ${checkedCount > 0 ? `<button onclick="clearCheckedShopping()" class="text-xs font-semibold text-amber-300 hover:underline cursor-pointer">Clear checked (${checkedCount})</button>` : ''}
+            </div>
+            <ul class="space-y-2 flex-1 overflow-y-auto custom-scroll pr-1 mb-4">
+              ${state.shoppingItems.map(item => `
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-black/20 border border-white/5 group">
+                  <button onclick="toggleShoppingItem(${item.id})" class="flex items-center gap-2.5 flex-1 min-w-0 text-left cursor-pointer">
+                    <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${item.checked ? 'bg-[#FBBC04] border-[#FBBC04] text-black' : 'border-zinc-500'}">
+                      ${item.checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>' : ''}
+                    </span>
+                    <span class="text-sm font-medium truncate ${item.checked ? 'line-through text-zinc-500' : 'text-zinc-100'}">${escapeHtml(item.text)}</span>
+                  </button>
+                  <button onclick="deleteShoppingItem(${item.id})" class="text-zinc-500 hover:text-red-300 text-xs px-1.5 cursor-pointer">✕</button>
+                </li>
+              `).join('')}
+            </ul>
+            <form onsubmit="addShoppingItem(event)" class="flex gap-2">
+              <input id="newShoppingInput" type="text" placeholder="+ Add grocery item..." class="flex-1 bg-black/30 border border-white/10 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-[#FBBC04]" />
+              <button type="submit" class="px-4 py-2 rounded-full bg-[#FBBC04] text-[#202124] text-xs font-bold cursor-pointer">Add</button>
+            </form>
+          </section>
+
+          <section class="lg:col-span-7 bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-bold text-white">Pinned Keep Notes</h2>
+              <button onclick="openAddNoteModal()" class="px-3.5 py-1.5 rounded-full accent-soft-bg text-xs font-semibold cursor-pointer">+ New Note</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${state.keepNotes.map(note => `
+                <div class="p-4 rounded-2xl border border-white/10 flex flex-col justify-between gap-3" style="background:${note.color}">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <h3 class="text-sm font-bold text-white">${escapeHtml(note.title)}</h3>
+                      <button onclick="deleteNote(${note.id})" class="text-xs text-white/50 hover:text-white cursor-pointer">✕</button>
+                    </div>
+                    <p class="text-xs text-zinc-200 whitespace-pre-line leading-relaxed">${escapeHtml(note.body)}</p>
+                  </div>
+                  <div class="text-[10px] text-white/50">${note.pinned ? '📌 Pinned note' : 'Keep note'}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       9. SMART HOME & MEDIA VIEW
+    ====================================================================== */
+    function renderSmartHomeView() {
+      const tr = TRACKS[state.music.trackIndex];
+      const scenes = ['Morning', 'Normal', 'Movie Night', 'Goodnight'];
+      return `
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="lg:col-span-7 bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-lg font-bold text-white">Google Home Controls</h2>
+              <div class="flex flex-wrap gap-1.5">
+                ${scenes.map(sc => `
+                  <button onclick="applyHomeScene('${sc}')" class="px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${state.home.scene === sc ? 'accent-bg border-transparent' : 'bg-white/5 border-white/10 text-zinc-300 hover:bg-white/10'}">${sc}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Lights Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${state.home.lights.map(l => `
+                <div class="p-4 rounded-2xl border transition ${l.on ? 'bg-amber-500/[0.08] border-amber-400/25' : 'bg-black/25 border-white/5'}">
+                  <div class="flex items-center justify-between mb-3">
+                    <div>
+                      <div class="text-sm font-bold text-white">${escapeHtml(l.name)}</div>
+                      <div class="text-[11px] text-zinc-400">${escapeHtml(l.room)} • ${l.on ? `${l.brightness}%` : 'Off'}</div>
+                    </div>
+                    <button onclick="toggleLight('${l.id}')" class="toggle-switch ${l.on ? 'on' : ''}"></button>
+                  </div>
+                  <input type="range" min="10" max="100" value="${l.brightness}" oninput="setLightBrightness('${l.id}', this.value)" class="hub-slider w-full" ${l.on ? '' : 'disabled style="opacity:0.4"'} />
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Thermostat + Security -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-zinc-400">Nest Thermostat (${state.home.thermostatMode})</div>
+                  <div class="text-3xl font-extrabold text-white tabular-nums mt-0.5">${state.home.thermostat}°F</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="adjustTemp(-1)" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-lg font-bold cursor-pointer">−</button>
+                  <button onclick="adjustTemp(1)" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-lg font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-zinc-400">Front Door Lock</div>
+                  <div class="text-lg font-bold mt-0.5 ${state.home.frontDoorLocked ? 'text-emerald-400' : 'text-amber-300'}">${state.home.frontDoorLocked ? 'Locked' : 'Unlocked'}</div>
+                </div>
+                <button onclick="toggleDoorLock()" class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer ${state.home.frontDoorLocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">
+                  ${state.home.frontDoorLocked ? 'Unlock' : 'Lock'}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- YouTube Music Mini Player -->
+          <section class="lg:col-span-5 bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl flex flex-col justify-between gap-4">
+            <div class="rounded-[22px] bg-gradient-to-br ${tr.color} p-5 text-white border border-white/10 shadow-lg">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-white/75">YouTube Music</div>
+              <div class="text-xl font-extrabold mt-1">${escapeHtml(tr.title)}</div>
+              <div class="text-xs text-white/85">${escapeHtml(tr.artist)}</div>
+              <div class="w-full h-1.5 bg-black/25 rounded-full overflow-hidden mt-5 mb-1.5">
+                <div id="musicProgBar" class="h-full bg-white rounded-full" style="width:${(state.music.progressSec / tr.duration) * 100}%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-white/80 tabular-nums mb-4">
+                <span id="musicCurTime">${formatMMSS(state.music.progressSec)}</span>
+                <span>${formatMMSS(tr.duration)}</span>
+              </div>
+              <div class="flex items-center justify-center gap-5 mb-4">
+                <button onclick="skipTrack(-1)" class="w-10 h-10 rounded-full bg-black/25 hover:bg-black/40 flex items-center justify-center cursor-pointer">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button onclick="toggleMusicPlay()" class="w-12 h-12 rounded-full bg-white text-black hover:scale-105 transition flex items-center justify-center shadow-lg cursor-pointer">
+                  ${state.music.isPlaying
+                    ? '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+                    : '<svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}
+                </button>
+                <button onclick="skipTrack(1)" class="w-10 h-10 rounded-full bg-black/25 hover:bg-black/40 flex items-center justify-center cursor-pointer">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+              </div>
+              <div class="flex items-center gap-2.5 text-xs">
+                <span>🔊</span>
+                <input type="range" min="0" max="100" value="${state.music.volume}" oninput="setMusicVolume(this.value)" class="hub-slider flex-1" />
+                <span class="tabular-nums w-8 text-right">${state.music.volume}%</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Up Next</h3>
+              <div class="space-y-1.5">
+                ${TRACKS.map((t, i) => `
+                  <button onclick="selectTrack(${i})" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition cursor-pointer ${i === state.music.trackIndex ? 'accent-soft-bg font-semibold' : 'bg-black/20 hover:bg-white/5 text-zinc-300'}">
+                    <span class="text-xs truncate">${escapeHtml(t.title)}</span>
+                    <span class="text-[10px] opacity-70 tabular-nums">${formatMMSS(t.duration)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       10. TIMERS & ALARMS VIEW
+    ====================================================================== */
+    function renderTimersView() {
+      return `
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="lg:col-span-7 bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold text-white">Kitchen Timers</h2>
+              <span class="text-xs text-zinc-400">Chimes when done</span>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              ${[[1,'Tea'],[3,'Eggs'],[5,'Rest'],[10,'Pasta'],[15,'Oven'],[30,'Bake']].map(([m,lbl]) => `
+                <button onclick="startQuickTimer(${m}, '${lbl}')" class="p-2.5 rounded-2xl bg-black/25 hover:bg-amber-500/20 border border-white/5 hover:border-amber-400/30 transition cursor-pointer text-center">
+                  <div class="text-sm font-bold text-white">${m}m</div>
+                  <div class="text-[10px] text-zinc-400">${lbl}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <form onsubmit="addCustomTimer(event)" class="flex flex-wrap gap-2 bg-black/20 p-3 rounded-2xl border border-white/5">
+              <input id="customTimerLabel" type="text" placeholder="Timer label (e.g., Cookies)" class="flex-1 min-w-[140px] bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none px-2" />
+              <input id="customTimerMin" type="number" min="1" max="180" value="7" class="w-20 bg-[#141618] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white tabular-nums focus:outline-none" />
+              <span class="text-xs text-zinc-400 self-center">min</span>
+              <button type="submit" class="px-4 py-1.5 rounded-full bg-amber-400 text-[#202124] text-xs font-bold cursor-pointer">Start</button>
+            </form>
+
+            <div class="space-y-3">
+              ${state.timers.length === 0 ? `<div class="text-center text-xs text-zinc-500 py-8 border border-dashed border-white/10 rounded-2xl">No active timers — tap a preset above to start one.</div>` : state.timers.map(t => `
+                <div class="p-4 rounded-2xl border ${t.done ? 'bg-amber-500/15 border-amber-400/50 timer-ring-alert' : 'bg-black/25 border-white/10'}">
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <div class="text-xs font-semibold text-zinc-300">${escapeHtml(t.label)}</div>
+                      <div id="timer-val-${t.id}" class="text-3xl font-extrabold text-white tabular-nums">${t.done ? 'DONE' : formatMMSS(t.remainingSec)}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      ${!t.done ? `<button onclick="toggleTimerPause(${t.id})" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">${t.running ? 'Pause' : 'Resume'}</button>` : ''}
+                      <button onclick="addOneMinTimer(${t.id})" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">+1m</button>
+                      <button onclick="deleteTimer(${t.id})" class="px-3 py-1.5 rounded-full bg-red-500/15 hover:bg-red-500/25 text-red-300 text-xs font-semibold cursor-pointer">Dismiss</button>
+                    </div>
+                  </div>
+                  <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="timer-bar-${t.id}" class="h-full bg-amber-400 rounded-full transition-all" style="width:${Math.max(0, (t.remainingSec / t.totalSec) * 100)}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="lg:col-span-5 bg-hubCard border border-hubBorder rounded-[28px] p-5 shadow-xl flex flex-col gap-3">
+            <h2 class="text-lg font-bold text-white">Daily Alarms</h2>
+            <div class="space-y-2.5">
+              ${state.alarms.map(a => `
+                <div class="p-4 rounded-2xl bg-black/25 border border-white/10 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-2xl font-bold tabular-nums ${a.enabled ? 'text-white' : 'text-zinc-500'}">${escapeHtml(a.time)}</div>
+                    <div class="text-xs text-zinc-400">${escapeHtml(a.label)} • ${escapeHtml(a.days)}</div>
+                  </div>
+                  <button onclick="toggleAlarm(${a.id})" class="toggle-switch ${a.enabled ? 'on' : ''}"></button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       11. SETTINGS, CLOUD SYNC (SECRET GIST) & DEVICE-ONLY SECRETS VIEW
+    ====================================================================== */
+    function renderSettingsView() {
+      return `
+        <section class="flex-1 bg-hubCard border border-hubBorder rounded-[26px] p-5 shadow-xl flex flex-col gap-4 overflow-y-auto custom-scroll">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Hub Settings, Sync &amp; Persistence</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Preferences persist in browser <code>localStorage</code>. Tokens and API keys are stored separately on this device only.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Cloud Sync (Secret GitHub Gist) & JSON Backup (matches Startpage pattern) -->
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-sm font-bold text-white">
+                  <span>☁️</span>
+                  <span>Cloud Sync &amp; Backup</span>
+                </div>
+                <span id="sync-status" class="text-[10px] text-zinc-400 truncate max-w-[170px]" title="Sync status">${escapeHtml(localSecrets.lastSyncLabel || 'Not synced yet')}</span>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <label for="gist-token-input" class="block text-[11px] text-zinc-400">GitHub Token (Gists read/write only)</label>
+                  <button onclick="clearGistCredentials()" type="button" class="text-[10px] text-zinc-400 hover:text-red-300 transition cursor-pointer">Clear</button>
+                </div>
+                <input
+                  type="password"
+                  id="gist-token-input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  value="${escapeHtml(localSecrets.gistToken)}"
+                  oninput="updateLocalSecret('gistToken', this.value.trim())"
+                  placeholder="github_pat_... or ghp_..."
+                  class="w-full bg-[#141618] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8AB4F8] transition"
+                />
+              </div>
+
+              <div class="space-y-1">
+                <label for="gist-id-input" class="block text-[11px] text-zinc-400">Gist ID or URL</label>
+                <input
+                  type="text"
+                  id="gist-id-input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  value="${escapeHtml(localSecrets.gistId)}"
+                  oninput="updateLocalSecret('gistId', this.value.trim())"
+                  placeholder="Paste Gist ID (auto-filled on New Gist)"
+                  class="w-full bg-[#141618] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8AB4F8] transition"
+                />
+              </div>
+
+              <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none pt-0.5">
+                <input
+                  type="checkbox"
+                  id="gist-auto-pull-checkbox"
+                  ${localSecrets.gistAutoPull ? 'checked' : ''}
+                  onchange="updateLocalSecret('gistAutoPull', this.checked)"
+                  class="rounded border-white/20 bg-[#141618] accent-sky-400 cursor-pointer"
+                />
+                <span>Auto-pull newer cloud config on page load</span>
+              </label>
+
+              <div class="grid grid-cols-3 gap-2 pt-0.5">
+                <button onclick="gistCreate()" type="button" class="py-1.5 px-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-zinc-100 text-xs font-semibold transition cursor-pointer">New Gist</button>
+                <button onclick="gistPush()" type="button" class="py-1.5 px-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-semibold transition cursor-pointer">Push</button>
+                <button onclick="gistPull()" type="button" class="py-1.5 px-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-semibold transition cursor-pointer">Pull</button>
+              </div>
+
+              <div class="border-t border-white/10 pt-2.5 grid grid-cols-2 gap-2">
+                <button onclick="exportJsonBackup()" type="button" class="py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 text-xs font-semibold transition cursor-pointer">📤 Export JSON</button>
+                <label class="py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 text-xs font-semibold cursor-pointer text-center transition">
+                  📥 Import JSON
+                  <input type="file" accept=".json,application/json" onchange="importJsonBackup(this.files[0]); this.value=''" class="hidden" />
+                </label>
+              </div>
+
+              <p class="text-[10px] leading-relaxed text-zinc-500">
+                Your token, API keys, and local photos stay on this device and are never included in Gist sync or JSON exports.
+              </p>
+            </div>
+
+            <!-- Device-Only API Keys, Live Weather & Google OAuth -->
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10 flex flex-col justify-between gap-2.5">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-sm font-bold text-white">
+                    <span>🔑</span>
+                    <span>API Keys &amp; Live Integrations</span>
+                  </div>
+                  <span class="text-[10px] text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">Device only</span>
+                </div>
+
+                <!-- Gemini Key + Model -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <div class="sm:col-span-7 space-y-1">
+                    <label for="gemini-key-input" class="block text-[11px] text-zinc-400">Gemini API Key</label>
+                    <input type="password" id="gemini-key-input" autocomplete="off" spellcheck="false" value="${escapeHtml(localSecrets.geminiApiKey)}" oninput="updateLocalSecret('geminiApiKey', this.value.trim())" placeholder="AIza..." class="w-full bg-[#141618] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8AB4F8]" />
+                  </div>
+                  <div class="sm:col-span-5 space-y-1">
+                    <label for="gemini-model-select" class="block text-[11px] text-zinc-400">Model</label>
+                    <select id="gemini-model-select" onchange="updateLocalSecret('geminiModel', this.value)" class="w-full bg-[#141618] border border-white/10 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#8AB4F8]">
+                      ${['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite'].map(m => `<option value="${m}" ${localSecrets.geminiModel === m ? 'selected' : ''}>${m}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <label class="flex items-center gap-2 text-[11px] text-zinc-300 cursor-pointer select-none">
+                  <input type="checkbox" ${localSecrets.geminiShareContext ? 'checked' : ''} onchange="updateLocalSecret('geminiShareContext', this.checked)" class="rounded border-white/20 bg-[#141618] accent-sky-400 cursor-pointer" />
+                  <span>Include weather, schedule, tasks &amp; Keep list context with Gemini prompts</span>
+                </label>
+
+                <!-- WeatherAPI Key + Location + Unit -->
+                <div class="border-t border-white/10 pt-2 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="weather-key-input" class="block text-[11px] text-zinc-400">WeatherAPI Key</label>
+                    <div class="flex items-center gap-2">
+                      <span id="weather-live-status" class="text-[10px] ${liveData.weatherStatus === 'live' ? 'text-emerald-300' : liveData.weatherStatus === 'error' ? 'text-red-300' : 'text-zinc-500'}">
+                        ${liveData.weatherStatus === 'live' ? 'Live' : liveData.weatherStatus === 'loading' ? 'Loading…' : liveData.weatherStatus === 'error' ? 'Error' : 'Demo'}
+                      </span>
+                      <button onclick="fetchLiveWeather(true)" type="button" class="text-[10px] accent-text hover:underline cursor-pointer">Refresh</button>
+                    </div>
+                  </div>
+                  <input type="password" id="weather-key-input" autocomplete="off" spellcheck="false" value="${escapeHtml(localSecrets.weatherApiKey)}" oninput="updateLocalSecret('weatherApiKey', this.value.trim())" placeholder="Paste WeatherAPI.com key" class="w-full bg-[#141618] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8AB4F8]" />
+                  <div class="flex gap-2">
+                    <input type="text" id="weather-loc-input" autocomplete="off" value="${escapeHtml(localSecrets.weatherLocation)}" oninput="updateLocalSecret('weatherLocation', this.value.trim())" placeholder="City, ZIP, or leave blank for GPS" class="flex-1 bg-[#141618] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8AB4F8]" />
+                    <button onclick="detectWeatherLocation()" type="button" title="Use device GPS location" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs text-zinc-100 cursor-pointer shrink-0">📍</button>
+                    <select onchange="updateLocalSecret('weatherUnit', this.value); updateWeatherUI(); if(localSecrets.weatherApiKey) fetchLiveWeather(true);" class="bg-[#141618] border border-white/10 rounded-xl px-2 py-1.5 text-xs text-white focus:outline-none">
+                      <option value="F" ${localSecrets.weatherUnit !== 'C' ? 'selected' : ''}>°F</option>
+                      <option value="C" ${localSecrets.weatherUnit === 'C' ? 'selected' : ''}>°C</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Google Workspace OAuth -->
+                <div class="border-t border-white/10 pt-2 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="oauth-client-input" class="block text-[11px] text-zinc-400">Google OAuth Client ID (Calendar / Gmail / Tasks / Drive)</label>
+                    <span class="text-[10px] ${isGoogleConnected() ? 'text-emerald-300 font-semibold' : liveData.googleStatus === 'expired' ? 'text-amber-300' : liveData.googleStatus === 'error' ? 'text-red-300' : 'text-zinc-500'}">
+                      ${isGoogleConnected() ? 'Connected' : liveData.googleStatus === 'connecting' ? 'Connecting…' : liveData.googleStatus === 'expired' ? 'Expired' : liveData.googleStatus === 'error' ? 'Error' : 'Not connected'}
+                    </span>
+                  </div>
+                  <input type="text" id="oauth-client-input" autocomplete="off" spellcheck="false" value="${escapeHtml(localSecrets.googleClientId)}" oninput="updateLocalSecret('googleClientId', this.value.trim())" placeholder="123456-abc.apps.googleusercontent.com" class="w-full bg-[#141618] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8AB4F8]" />
+                  <div class="flex flex-wrap gap-2 pt-0.5">
+                    <button onclick="connectGoogleWorkspace()" type="button" class="flex-1 py-1.5 px-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 text-xs font-semibold transition cursor-pointer">
+                      ${isGoogleConnected() ? 'Reconnect Google' : 'Sign in with Google'}
+                    </button>
+                    ${isGoogleConnected() ? `
+                      <button onclick="refreshAllGoogleData()" type="button" class="py-1.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-semibold transition cursor-pointer">Sync</button>
+                      <button onclick="disconnectGoogleWorkspace()" type="button" class="py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs font-semibold transition cursor-pointer">Sign out</button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                <p class="text-[10px] text-zinc-500">Saved locally — excluded from sync &amp; exports.</p>
+                <button onclick="clearApiKeys()" type="button" class="text-[10px] text-zinc-400 hover:text-red-300 transition cursor-pointer shrink-0 ml-2">Clear keys</button>
+              </div>
+            </div>
+
+            <!-- Accent Theme Picker -->
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5">
+              <div class="text-sm font-bold text-white">Material Accent Color</div>
+              <div class="grid grid-cols-2 gap-2">
+                ${Object.entries(THEMES).map(([k, t]) => `
+                  <button onclick="setTheme('${k}')" class="flex items-center gap-2.5 p-2 rounded-xl border transition cursor-pointer ${state.theme === k ? 'border-white/50 bg-white/10' : 'border-white/5 bg-white/[0.02] hover:bg-white/5'}">
+                    <span class="w-4 h-4 rounded-full" style="background:${t.accent}"></span>
+                    <span class="text-xs font-medium text-zinc-100">${t.name}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Display & Kiosk Toggles -->
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5">
+              <div class="text-sm font-bold text-white">Display &amp; Kiosk Mode</div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-zinc-200">Show seconds in clock</div>
+                  <div class="text-[10px] text-zinc-500">Top bar &amp; Ambient display</div>
+                </div>
+                <button onclick="toggleSeconds()" class="toggle-switch ${state.showSeconds ? 'on' : ''}"></button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-zinc-200">Keep screen awake (Wake Lock)</div>
+                  <div class="text-[10px] text-zinc-500">Uses Screen Wake Lock API when supported</div>
+                </div>
+                <button onclick="toggleWakeLock()" class="toggle-switch ${state.wakeLockEnabled ? 'on' : ''}"></button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-semibold text-zinc-200">Ambient frame auto-start</div>
+                <select onchange="setAmbientTimeout(this.value)" class="bg-[#141618] border border-white/10 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none">
+                  ${[[0,'Off'],[1,'After 1 min'],[5,'After 5 min'],[15,'After 15 min']].map(([v,l]) => `<option value="${v}" ${state.ambientTimeoutMin == v ? 'selected' : ''}>${l}</option>`).join('')}
+                </select>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                <div>
+                  <div class="text-xs font-semibold text-zinc-200">Install as App (PWA)</div>
+                  <div id="pwa-status-hint" class="text-[10px] text-zinc-500">${window.matchMedia('(display-mode: standalone)').matches ? 'Running installed full-screen' : (deferredInstallPrompt ? 'Ready to install on this device' : 'Use browser menu → Add to Home Screen')}</div>
+                </div>
+                <button onclick="installPwaApp()" type="button" class="px-3 py-1 rounded-full ${deferredInstallPrompt ? 'accent-bg font-semibold' : 'bg-white/10 text-zinc-300'} text-xs cursor-pointer">
+                  ${window.matchMedia('(display-mode: standalone)').matches ? 'Installed' : 'Install'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Profile & Date -->
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5">
+              <div class="text-sm font-bold text-white">Personalization</div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-zinc-300">Greeting Name: <strong class="text-white">${escapeHtml(state.userName)}</strong></span>
+                <button onclick="editUserName()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs cursor-pointer">Edit</button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-zinc-300">Calendar Date Mode</span>
+                <button onclick="toggleCalendarDateMode()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs cursor-pointer">${state.useLiveDate ? 'Live Date' : 'Demo (Jul 14)'}</button>
+              </div>
+            </div>
+
+            <!-- Reset / Data Management -->
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-sm font-bold text-white">Local Storage &amp; Demo Data</div>
+                <p class="text-[11px] text-zinc-400 mt-0.5">Resetting clears saved dashboard edits and restores defaults (keeps your local token/keys).</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="enterAmbientMode()" class="px-3.5 py-1.5 rounded-full accent-soft-bg text-xs font-semibold cursor-pointer">Preview Ambient Mode</button>
+                <button onclick="resetDemoData()" class="px-3.5 py-1.5 rounded-full bg-red-500/15 hover:bg-red-500/25 text-red-300 text-xs font-semibold cursor-pointer">Reset Demo Data</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       11b. CLOUD SYNC (SECRET GITHUB GIST) & JSON BACKUP HELPERS
+    ====================================================================== */
+    function updateLocalSecret(key, value) {
+      localSecrets[key] = value;
+      saveSecrets();
+    }
+
+    function setSyncStatus(label) {
+      localSecrets.lastSyncLabel = label;
+      saveSecrets();
+      const el = document.getElementById('sync-status');
+      if (el) el.textContent = label;
+    }
+
+    function parseGistId(input) {
+      const cleaned = String(input || '').trim();
+      if (!cleaned) return '';
+      const match = cleaned.match(/([a-f0-9]{20,})/i);
+      return match ? match[1] : cleaned;
+    }
+
+    function buildSyncPayload() {
+      // Explicitly exclude device-local secrets (they live in localSecrets, never in state).
+      const safeState = JSON.parse(JSON.stringify(state));
+      delete safeState.timers; // ephemeral active countdowns stay per-device
+      return {
+        app: 'pixel-tablet-hub',
+        schemaVersion: 2,
+        updatedAt: state.updatedAt || new Date().toISOString(),
+        data: safeState
+      };
+    }
+
+    function applyImportedPayload(payload) {
+      const raw = payload && typeof payload === 'object' && payload.data ? payload.data : payload;
+      if (!raw || typeof raw !== 'object') throw new Error('Invalid backup format');
+      const defaults = createDefaultState();
+      state = {
+        ...defaults,
+        ...raw,
+        music: { ...defaults.music, ...(raw.music || {}) },
+        home: { ...defaults.home, ...(raw.home || {}) },
+        timers: state.timers || [],
+        updatedAt: (payload && payload.updatedAt) || raw.updatedAt || new Date().toISOString()
+      };
+      saveState(false);
+      applyTheme();
+      updateClockAndDate();
+      renderActiveView();
+    }
+
+    function clearGistCredentials() {
+      localSecrets.gistToken = '';
+      localSecrets.gistId = '';
+      localSecrets.gistAutoPull = false;
+      localSecrets.lastSyncAt = null;
+      setSyncStatus('Not synced yet');
+      renderActiveView();
+      showToast('Cleared local GitHub token & Gist ID');
+    }
+
+    function clearApiKeys() {
+      localSecrets.geminiApiKey = '';
+      localSecrets.weatherApiKey = '';
+      localSecrets.weatherLocation = '';
+      localSecrets.googleClientId = '';
+      saveSecrets();
+      localStorage.removeItem(WEATHER_CACHE_KEY);
+      liveData.weather = null;
+      liveData.weatherStatus = 'demo';
+      liveData.weatherError = '';
+      disconnectGoogleWorkspace(true);
+      updateWeatherUI();
+      renderActiveView();
+      showToast('Cleared local API keys & disconnected Google');
+    }
+
+    /* =====================================================================
+       11c. LIVE WEATHERAPI INTEGRATION
+    ====================================================================== */
+    function weatherConditionEmoji(code, isDay = 1) {
+      if (code === 1000) return isDay ? '☀️' : '🌙';
+      if (code === 1003) return isDay ? '⛅' : '☁️';
+      if ([1006, 1009].includes(code)) return '☁️';
+      if ([1030, 1135, 1147].includes(code)) return '🌫️';
+      if ([1063, 1150, 1153, 1180, 1183, 1186, 1189, 1192, 1195, 1240, 1243, 1246].includes(code)) return '🌧️';
+      if ([1066, 1114, 1117, 1210, 1213, 1216, 1219, 1222, 1225, 1255, 1258].includes(code)) return '❄️';
+      if ([1087, 1273, 1276, 1279, 1282].includes(code)) return '⛈️';
+      return '🌤️';
+    }
+
+    function updateWeatherUI() {
+      const w = liveData.weather;
+      const tempEl = document.getElementById('headerWeatherTemp');
+      const iconEl = document.getElementById('headerWeatherIcon');
+      const btnEl = document.getElementById('headerWeatherBtn');
+      const ambEmoji = document.getElementById('ambientWeatherEmoji');
+      const ambTemp = document.getElementById('ambientWeatherTemp');
+      const ambCond = document.getElementById('ambientWeatherCond');
+
+      if (!w) {
+        if (tempEl) tempEl.textContent = '72°';
+        if (btnEl) btnEl.title = 'Demo Weather (add WeatherAPI key in Settings for live data)';
+        if (ambEmoji) ambEmoji.textContent = '⛅';
+        if (ambTemp) ambTemp.textContent = '72°';
+        if (ambCond) ambCond.textContent = 'Partly Cloudy (Demo)';
+        return;
+      }
+
+      const useC = localSecrets.weatherUnit === 'C';
+      const temp = Math.round(useC ? w.tempC : w.tempF);
+      const emoji = weatherConditionEmoji(w.code, w.isDay);
+      if (tempEl) tempEl.textContent = `${temp}°`;
+      if (btnEl) btnEl.title = `${w.locationName} • ${w.condition} (Live WeatherAPI)`;
+      if (iconEl) {
+        if (w.iconUrl) {
+          iconEl.innerHTML = `<img src="${escapeHtml(w.iconUrl)}" alt="${escapeHtml(w.condition)}" class="w-7 h-7 -my-1 object-contain" />`;
+        } else {
+          iconEl.innerHTML = `<span class="text-xl leading-none">${emoji}</span>`;
+        }
+      }
+      if (ambEmoji) ambEmoji.textContent = emoji;
+      if (ambTemp) ambTemp.textContent = `${temp}°`;
+      if (ambCond) ambCond.textContent = `${w.condition} • ${w.locationName}`;
+    }
+
+    function getBrowserCoords() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) return reject(new Error('Geolocation unavailable'));
+        navigator.geolocation.getCurrentPosition(
+          pos => resolve(`${pos.coords.latitude.toFixed(4)},${pos.coords.longitude.toFixed(4)}`),
+          err => reject(new Error(err.message || 'Location permission denied')),
+          { timeout: 8000, maximumAge: 600000 }
+        );
+      });
+    }
+
+    async function detectWeatherLocation() {
+      try {
+        showToast('Detecting location…');
+        const coords = await getBrowserCoords();
+        localSecrets.weatherLocation = coords;
+        saveSecrets();
+        renderActiveView();
+        if (localSecrets.weatherApiKey) await fetchLiveWeather(true);
+        else showToast(`Location set to ${coords}`);
+      } catch (err) {
+        showToast(`Location error: ${err.message}`);
+      }
+    }
+
+    async function fetchLiveWeather(manual = false) {
+      const key = (localSecrets.weatherApiKey || '').trim();
+      if (!key) {
+        liveData.weatherStatus = liveData.weather ? 'live' : 'demo';
+        if (manual) showToast('Add a WeatherAPI key in Settings first');
+        updateWeatherUI();
+        return;
+      }
+
+      liveData.weatherStatus = 'loading';
+      liveData.weatherError = '';
+      if (state.activeView === 'settings') renderActiveView();
+
+      try {
+        let q = (localSecrets.weatherLocation || '').trim();
+        if (!q) {
+          try {
+            q = await getBrowserCoords();
+          } catch {
+            q = 'auto:ip';
+          }
+        }
+        const url = `https://api.weatherapi.com/v1/forecast.json?key=${encodeURIComponent(key)}&q=${encodeURIComponent(q)}&days=1&aqi=no&alerts=yes`;
+        const res = await fetch(url, { cache: 'no-store' });
+        const json = await res.json();
+        if (!res.ok || json.error) {
+          throw new Error((json.error && json.error.message) || `WeatherAPI ${res.status}`);
+        }
+        const cur = json.current;
+        const day = json.forecast?.forecastday?.[0]?.day;
+        const rawHours = json.forecast?.forecastday?.[0]?.hour || [];
+        const curHour = new Date().getHours();
+        const upcomingHours = rawHours
+          .filter(h => Number((h.time || '').slice(11, 13)) >= curHour)
+          .slice(0, 4)
+          .map(h => {
+            const hr = Number((h.time || '').slice(11, 13));
+            const label = hr === curHour ? 'Now' : `${hr % 12 || 12} ${hr < 12 ? 'AM' : 'PM'}`;
+            return { label, tempF: h.temp_f, tempC: h.temp_c, code: h.condition?.code || 1003, isDay: h.is_day };
+          });
+
+        const iconUrl = cur.condition?.icon ? `https:${cur.condition.icon.replace(/^https?:/, '')}` : '';
+        liveData.weather = {
+          locationName: [json.location?.name, json.location?.region].filter(Boolean).join(', ') || q,
+          condition: cur.condition?.text || 'Clear',
+          code: cur.condition?.code || 1000,
+          isDay: cur.is_day ?? 1,
+          iconUrl,
+          tempF: cur.temp_f,
+          tempC: cur.temp_c,
+          feelsLikeF: cur.feelslike_f,
+          feelsLikeC: cur.feelslike_c,
+          highF: day?.maxtemp_f ?? cur.temp_f,
+          highC: day?.maxtemp_c ?? cur.temp_c,
+          lowF: day?.mintemp_f ?? cur.temp_f,
+          lowC: day?.mintemp_c ?? cur.temp_c,
+          humidity: cur.humidity,
+          windMph: cur.wind_mph,
+          windKph: cur.wind_kph,
+          hours: upcomingHours,
+          fetchedAt: new Date().toISOString()
+        };
+        saveWeatherCache(liveData.weather);
+        liveData.weatherStatus = 'live';
+        updateWeatherUI();
+        if (manual) showToast(`Weather updated for ${liveData.weather.locationName}`);
+      } catch (err) {
+        liveData.weatherStatus = 'error';
+        liveData.weatherError = err.message;
+        updateWeatherUI();
+        if (manual) showToast(`Weather error: ${err.message}`);
+      } finally {
+        if (state.activeView === 'settings') renderActiveView();
+      }
+    }
+
+    /* =====================================================================
+       11d. LIVE GOOGLE WORKSPACE OAUTH (CALENDAR, GMAIL, TASKS, DRIVE)
+    ====================================================================== */
+    function connectGoogleWorkspace() {
+      const clientId = (localSecrets.googleClientId || '').trim();
+      if (!clientId) {
+        showToast('Enter your Google OAuth Client ID first');
+        return;
+      }
+      if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+        liveData.googleStatus = 'error';
+        liveData.googleError = 'Google Identity Services script still loading or blocked';
+        showToast('Google Sign-In library not loaded yet — try again in a moment');
+        renderActiveView();
+        return;
+      }
+
+      liveData.googleStatus = 'connecting';
+      liveData.googleError = '';
+      renderActiveView();
+
+      try {
+        googleTokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: clientId,
+          scope: GOOGLE_SCOPES,
+          callback: async (resp) => {
+            if (resp.error) {
+              liveData.googleStatus = 'error';
+              liveData.googleError = resp.error_description || resp.error;
+              showToast(`Google sign-in failed: ${resp.error}`);
+              renderActiveView();
+              return;
+            }
+            googleAccessToken = resp.access_token;
+            googleTokenExpiresAt = Date.now() + (Number(resp.expires_in || 3500) - 60) * 1000;
+            liveData.googleStatus = 'connected';
+            showToast('Connected to Google Workspace!');
+            await refreshAllGoogleData();
+          }
+        });
+        googleTokenClient.requestAccessToken({ prompt: googleAccessToken ? '' : 'consent' });
+      } catch (err) {
+        liveData.googleStatus = 'error';
+        liveData.googleError = err.message;
+        showToast(`OAuth error: ${err.message}`);
+        renderActiveView();
+      }
+    }
+
+    function disconnectGoogleWorkspace(silent = false) {
+      if (googleAccessToken && window.google?.accounts?.oauth2) {
+        try { google.accounts.oauth2.revoke(googleAccessToken); } catch {}
+      }
+      googleAccessToken = null;
+      googleTokenExpiresAt = 0;
+      liveData.googleStatus = 'disconnected';
+      liveData.googleError = '';
+      liveData.calendar = null;
+      liveData.gmail = null;
+      liveData.tasks = null;
+      liveData.drive = null;
+      if (!silent) {
+        updateClockAndDate();
+        renderActiveView();
+        showToast('Signed out of Google Workspace (showing demo data)');
+      }
+    }
+
+    async function googleApiFetch(url, options = {}) {
+      if (!isGoogleConnected()) {
+        liveData.googleStatus = googleAccessToken ? 'expired' : 'disconnected';
+        throw new Error('Google session expired — reconnect in Settings');
+      }
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          Authorization: `Bearer ${googleAccessToken}`,
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (res.status === 401) {
+        googleAccessToken = null;
+        googleTokenExpiresAt = 0;
+        liveData.googleStatus = 'expired';
+        throw new Error('Google token expired — please reconnect');
+      }
+      if (!res.ok) {
+        let msg = `Google API ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson.error?.message) msg = errJson.error.message;
+        } catch {}
+        throw new Error(msg);
+      }
+      return res.status === 204 ? null : res.json();
+    }
+
+    async function fetchGoogleCalendarToday() {
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      const end = new Date();
+      end.setHours(23, 59, 59, 999);
+      const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?timeMin=${encodeURIComponent(start.toISOString())}&timeMax=${encodeURIComponent(end.toISOString())}&singleEvents=true&orderBy=startTime&maxResults=20`;
+      const data = await googleApiFetch(url);
+      const palette = { '1':'#7986CB','2':'#33B679','3':'#8E24AA','4':'#E67C73','5':'#F6BF26','6':'#F4511E','7':'#039BE5','8':'#616161','9':'#3F51B5','10':'#0B8043','11':'#D50000' };
+      liveData.calendar = (data.items || []).map(ev => {
+        const isAllDay = Boolean(ev.start?.date && !ev.start?.dateTime);
+        let timeStr = 'All Day';
+        let inMin = null;
+        if (!isAllDay && ev.start?.dateTime) {
+          const sd = new Date(ev.start.dateTime);
+          const ed = ev.end?.dateTime ? new Date(ev.end.dateTime) : null;
+          const fmt = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+          timeStr = ed ? `${fmt(sd)} – ${fmt(ed)}` : fmt(sd);
+          const diff = Math.round((sd.getTime() - Date.now()) / 60000);
+          if (diff >= -10 && diff <= 180) inMin = Math.max(0, diff);
+        }
+        const meetUrl = ev.hangoutLink || (ev.conferenceData?.entryPoints || []).find(p => p.entryPointType === 'video')?.uri || null;
+        const meetCode = meetUrl ? meetUrl.split('/').pop().split('?')[0] : null;
+        return {
+          id: ev.id,
+          time: timeStr,
+          title: ev.summary || '(No title)',
+          color: palette[ev.colorId] || '#4285F4',
+          location: ev.location || (meetUrl ? 'Google Meet' : 'Google Calendar'),
+          meet: meetUrl ? { url: meetUrl, code: meetCode || 'meet', inMin } : null,
+          isLive: true
+        };
+      });
+    }
+
+    async function fetchGoogleTasks() {
+      const data = await googleApiFetch('https://tasks.googleapis.com/tasks/v1/lists/@default/tasks?showCompleted=true&maxResults=25');
+      liveData.tasks = (data.items || [])
+        .filter(t => t.title)
+        .map(t => ({
+          id: t.id,
+          title: t.title,
+          due: t.status === 'completed' ? 'Done' : (t.due ? new Date(t.due).toLocaleDateString([], { month: 'short', day: 'numeric' }) : 'No due date'),
+          done: t.status === 'completed',
+          priority: 'normal',
+          isLive: true
+        }));
+    }
+
+    async function fetchGoogleGmail() {
+      const list = await googleApiFetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=6&q=in:inbox');
+      const ids = (list.messages || []).slice(0, 6);
+      const details = await Promise.all(ids.map(m =>
+        googleApiFetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(m.id)}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date`)
+          .catch(() => null)
+      ));
+      liveData.gmail = details.filter(Boolean).map(msg => {
+        const hdrs = msg.payload?.headers || [];
+        const getH = name => (hdrs.find(h => (h.name || '').toLowerCase() === name.toLowerCase()) || {}).value || '';
+        const rawFrom = getH('From');
+        const sender = rawFrom.replace(/<[^>]+>/g, '').replace(/"/g, '').trim() || rawFrom || 'Unknown sender';
+        const dateObj = getH('Date') ? new Date(getH('Date')) : null;
+        const time = dateObj && !isNaN(dateObj) ? dateObj.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+        const labels = msg.labelIds || [];
+        return {
+          id: msg.id,
+          sender,
+          subject: getH('Subject') || '(No subject)',
+          snippet: msg.snippet || '',
+          time,
+          unread: labels.includes('UNREAD'),
+          starred: labels.includes('STARRED'),
+          isLive: true
+        };
+      });
+    }
+
+    async function fetchGoogleDrive() {
+      const data = await googleApiFetch('https://www.googleapis.com/drive/v3/files?pageSize=6&orderBy=modifiedTime%20desc&q=trashed=false&fields=files(id,name,mimeType,modifiedTime,owners,webViewLink)');
+      liveData.drive = (data.files || []).map(f => {
+        const mime = f.mimeType || '';
+        let type = 'File', color = '#9AA0A6';
+        if (mime.includes('document')) { type = 'Doc'; color = '#4285F4'; }
+        else if (mime.includes('spreadsheet')) { type = 'Sheet'; color = '#34A853'; }
+        else if (mime.includes('presentation')) { type = 'Slides'; color = '#FBBC04'; }
+        else if (mime.includes('pdf')) { type = 'PDF'; color = '#EA4335'; }
+        const mod = f.modifiedTime ? new Date(f.modifiedTime).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+        return {
+          id: f.id,
+          name: f.name || 'Untitled',
+          type,
+          color,
+          updated: mod ? `Edited ${mod}` : 'Recent',
+          owner: f.owners?.[0]?.displayName || 'Google Drive',
+          pinned: false,
+          url: f.webViewLink || null,
+          preview: `Opened from your live Google Drive (${type}). Click "Open in Drive" to view the full file.`,
+          isLive: true
+        };
+      });
+    }
+
+    async function refreshAllGoogleData() {
+      if (!isGoogleConnected()) return;
+      const results = await Promise.allSettled([
+        fetchGoogleCalendarToday(),
+        fetchGoogleTasks(),
+        fetchGoogleGmail(),
+        fetchGoogleDrive()
+      ]);
+      const failed = results.filter(r => r.status === 'rejected').map(r => r.reason?.message || 'error');
+      liveData.googleLastSync = new Date().toISOString();
+      updateClockAndDate();
+      renderActiveView();
+      if (failed.length === 0) {
+        showToast('Synced Calendar, Tasks, Gmail & Drive');
+      } else if (failed.length < 4) {
+        showToast(`Partial sync (${4 - failed.length}/4 OK) — check enabled APIs`);
+      } else {
+        showToast(`Google sync failed: ${failed[0]}`);
+      }
+    }
+
+    async function gistCreate() {
+      const token = (localSecrets.gistToken || '').trim();
+      if (!token) return showToast('Enter a GitHub Gist token first');
+      setSyncStatus('Creating secret Gist...');
+      try {
+        const res = await fetch('https://api.github.com/gists', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            description: 'Pixel Tablet Hub — Private Config Sync',
+            public: false,
+            files: {
+              [GIST_FILENAME]: { content: JSON.stringify(buildSyncPayload(), null, 2) }
+            }
+          })
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const data = await res.json();
+        localSecrets.gistId = data.id;
+        localSecrets.lastSyncAt = new Date().toISOString();
+        setSyncStatus(`Synced ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
+        renderActiveView();
+        showToast('Created secret Gist & pushed config');
+      } catch (err) {
+        setSyncStatus('Create failed');
+        showToast(`Gist create failed: ${err.message}`);
+      }
+    }
+
+    async function gistPush() {
+      const token = (localSecrets.gistToken || '').trim();
+      const gistId = parseGistId(localSecrets.gistId);
+      if (!token) return showToast('Enter a GitHub Gist token first');
+      if (!gistId) return showToast('Paste a Gist ID or click New Gist');
+      setSyncStatus('Pushing...');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+          method: 'PATCH',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: { content: JSON.stringify(buildSyncPayload(), null, 2) }
+            }
+          })
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        localSecrets.gistId = gistId;
+        localSecrets.lastSyncAt = new Date().toISOString();
+        setSyncStatus(`Pushed ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
+        showToast('Pushed config to secret Gist');
+      } catch (err) {
+        setSyncStatus('Push failed');
+        showToast(`Gist push failed: ${err.message}`);
+      }
+    }
+
+    async function gistPull({ silentIfOlder = false } = {}) {
+      const token = (localSecrets.gistToken || '').trim();
+      const gistId = parseGistId(localSecrets.gistId);
+      if (!token || !gistId) {
+        if (!silentIfOlder) showToast('Enter both GitHub token and Gist ID');
+        return;
+      }
+      if (!silentIfOlder) setSyncStatus('Pulling...');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+          cache: 'no-store',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`
+          }
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const gist = await res.json();
+        const fileObj = (gist.files && gist.files[GIST_FILENAME]) || Object.values(gist.files || {}).find(f => f && f.filename && f.filename.endsWith('.json'));
+        if (!fileObj || !fileObj.content) throw new Error('No JSON config found in Gist');
+        const payload = JSON.parse(fileObj.content);
+        const remoteTs = Date.parse((payload && payload.updatedAt) || '');
+        const localTs = Date.parse(state.updatedAt || '');
+        if (silentIfOlder && (!Number.isFinite(remoteTs) || (Number.isFinite(localTs) && remoteTs <= localTs))) {
+          return;
+        }
+        applyImportedPayload(payload);
+        localSecrets.lastSyncAt = new Date().toISOString();
+        setSyncStatus(`Pulled ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
+        showToast('Pulled config from secret Gist');
+      } catch (err) {
+        if (!silentIfOlder) {
+          setSyncStatus('Pull failed');
+          showToast(`Gist pull failed: ${err.message}`);
+        }
+      }
+    }
+
+    function exportJsonBackup() {
+      const payload = buildSyncPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pixel-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Exported secret-free JSON backup');
+    }
+
+    function importJsonBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const payload = JSON.parse(String(reader.result || ''));
+          applyImportedPayload(payload);
+          showToast('Imported JSON backup');
+        } catch (err) {
+          showToast(`Import failed: ${err.message}`);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+       12. INTERACTION HANDLERS
+    ====================================================================== */
+    // Shopping List
+    function toggleShoppingItem(id) {
+      const it = state.shoppingItems.find(x => x.id === id);
+      if (it) { it.checked = !it.checked; saveState(); renderActiveView(); }
+    }
+    function addShoppingItem(e) {
+      e.preventDefault();
+      const inp = document.getElementById('newShoppingInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      state.shoppingItems.unshift({ id: Date.now(), text: v, checked: false, cat: 'General' });
+      saveState();
+      renderActiveView();
+    }
+    function deleteShoppingItem(id) {
+      undoSnapshot = [...state.shoppingItems];
+      state.shoppingItems = state.shoppingItems.filter(x => x.id !== id);
+      saveState();
+      renderActiveView();
+      showToast('Item removed', () => { state.shoppingItems = undoSnapshot; saveState(); renderActiveView(); });
+    }
+    function clearCheckedShopping() {
+      undoSnapshot = [...state.shoppingItems];
+      state.shoppingItems = state.shoppingItems.filter(x => !x.checked);
+      saveState();
+      renderActiveView();
+      showToast('Cleared checked items', () => { state.shoppingItems = undoSnapshot; saveState(); renderActiveView(); });
+    }
+
+    // Keep Notes
+    function openAddNoteModal() {
+      openHubModal('New Keep Note', '#FBBC04', `
+        <form onsubmit="submitNewNote(event)" class="space-y-3">
+          <input id="noteTitleIn" required type="text" placeholder="Note title" class="w-full rounded-xl bg-black/30 border border-white/10 px-3.5 py-2 text-white focus:outline-none focus:border-[#FBBC04]" />
+          <textarea id="noteBodyIn" required rows="3" placeholder="Write your note..." class="w-full rounded-xl bg-black/30 border border-white/10 px-3.5 py-2 text-white focus:outline-none focus:border-[#FBBC04]"></textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeHubModal()" class="px-4 py-2 rounded-full text-xs text-zinc-300 cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-[#FBBC04] text-[#202124] text-xs font-bold cursor-pointer">Save Note</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitNewNote(e) {
+      e.preventDefault();
+      state.keepNotes.unshift({
+        id: Date.now(),
+        title: document.getElementById('noteTitleIn').value.trim(),
+        body: document.getElementById('noteBodyIn').value.trim(),
+        color: '#2D3142',
+        pinned: true
+      });
+      saveState(); closeHubModal(); renderActiveView();
+      showToast('Note saved to Keep');
+    }
+    function deleteNote(id) {
+      undoSnapshot = [...state.keepNotes];
+      state.keepNotes = state.keepNotes.filter(n => n.id !== id);
+      saveState(); renderActiveView();
+      showToast('Note deleted', () => { state.keepNotes = undoSnapshot; saveState(); renderActiveView(); });
+    }
+
+    // Gmail
+    function setEmailFilter(f) { state.emailFilter = f; renderActiveView(); }
+    function selectEmail(id) {
+      selectedEmailId = id;
+      const em = getEmails().find(e => String(e.id) === String(id));
+      if (em && !em.isLive) { em.unread = false; saveState(); }
+      renderActiveView();
+    }
+    function openEmailQuick(id) {
+      selectedEmailId = id;
+      const em = getEmails().find(e => String(e.id) === String(id));
+      if (em && !em.isLive) { em.unread = false; saveState(); }
+      switchView('workspace');
+    }
+    function toggleEmailStar(id) {
+      const em = getEmails().find(e => String(e.id) === String(id));
+      if (!em) return;
+      if (em.isLive) return showToast('Gmail is connected read-only — open in Gmail to star');
+      em.starred = !em.starred; saveState(); renderActiveView();
+    }
+    function toggleEmailRead(id) {
+      const em = getEmails().find(e => String(e.id) === String(id));
+      if (!em) return;
+      if (em.isLive) return showToast('Gmail is connected read-only — open in Gmail to mark read');
+      em.unread = !em.unread; saveState(); renderActiveView();
+    }
+    function sendQuickReply(e, sender) {
+      e.preventDefault();
+      const inp = document.getElementById('replyDraftInput');
+      if (!inp.value.trim()) return;
+      inp.value = '';
+      showToast(`Draft saved locally for ${sender}`);
+    }
+
+    // Tasks
+    async function toggleTask(id) {
+      const tk = getTasks().find(t => String(t.id) === String(id));
+      if (!tk) return;
+      tk.done = !tk.done;
+      tk.due = tk.done ? 'Done' : tk.due;
+      if (tk.isLive && isGoogleConnected()) {
+        try {
+          await googleApiFetch(`https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${encodeURIComponent(tk.id)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status: tk.done ? 'completed' : 'needsAction' })
+          });
+          await fetchGoogleTasks();
+        } catch (err) {
+          tk.done = !tk.done;
+          showToast(`Task update failed: ${err.message}`);
+        }
+      } else {
+        saveState();
+      }
+      renderActiveView();
+    }
+    async function addTask(e) {
+      e.preventDefault();
+      const inp = document.getElementById('newTaskInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = '';
+      if (isGoogleConnected()) {
+        try {
+          await googleApiFetch('https://tasks.googleapis.com/tasks/v1/lists/@default/tasks', {
+            method: 'POST',
+            body: JSON.stringify({ title: v })
+          });
+          await fetchGoogleTasks();
+          showToast('Task added to Google Tasks');
+        } catch (err) {
+          showToast(`Add task failed: ${err.message}`);
+        }
+      } else {
+        state.tasks.unshift({ id: Date.now(), title: v, due: 'Today', done: false, priority: 'normal' });
+        saveState();
+      }
+      renderActiveView();
+    }
+    async function deleteTask(id) {
+      const tk = getTasks().find(t => String(t.id) === String(id));
+      if (tk && tk.isLive && isGoogleConnected()) {
+        try {
+          await googleApiFetch(`https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${encodeURIComponent(tk.id)}`, { method: 'DELETE' });
+          await fetchGoogleTasks();
+          showToast('Task deleted from Google Tasks');
+        } catch (err) {
+          showToast(`Delete task failed: ${err.message}`);
+        }
+      } else {
+        state.tasks = state.tasks.filter(t => String(t.id) !== String(id));
+        saveState();
+      }
+      renderActiveView();
+    }
+
+    // Drive
+    function toggleDrivePin(id) {
+      const f = getDriveFiles().find(x => String(x.id) === String(id));
+      if (!f) return;
+      f.pinned = !f.pinned;
+      if (!f.isLive) saveState();
+      renderActiveView();
+    }
+    function openDrivePreview(id) {
+      const f = getDriveFiles().find(x => String(x.id) === String(id));
+      if (!f) return;
+      openHubModal(`${f.name} (${f.type})`, f.color, `
+        <div class="p-4 rounded-2xl bg-black/30 border border-white/10 text-zinc-200 leading-relaxed">${escapeHtml(f.preview)}</div>
+        <div class="flex items-center justify-between gap-2 text-xs text-zinc-400">
+          <span class="truncate">Owner: ${escapeHtml(f.owner)} • ${escapeHtml(f.updated)}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            ${f.url ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold">Open in Drive ↗</a>` : ''}
+            <button onclick="closeHubModal()" class="px-4 py-1.5 rounded-full accent-bg font-semibold cursor-pointer">Done</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // Media & Smart Home
+    function setMediaTab(tab) { state.mediaTab = tab; saveState(); renderActiveView(); }
+    function toggleTvPlayback() { state.isTvPlaying = !state.isTvPlaying; saveState(); renderActiveView(); }
+    function toggleMusicPlay() { state.music.isPlaying = !state.music.isPlaying; saveState(); renderActiveView(); }
+    function skipTrack(dir) {
+      state.music.trackIndex = (state.music.trackIndex + dir + TRACKS.length) % TRACKS.length;
+      state.music.progressSec = 0;
+      saveState(); renderActiveView();
+    }
+    function selectTrack(i) { state.music.trackIndex = i; state.music.progressSec = 0; state.music.isPlaying = true; saveState(); renderActiveView(); }
+    function setMusicVolume(v) { state.music.volume = Number(v); saveState(); renderActiveView(); }
+
+    function toggleLight(id) {
+      const l = state.home.lights.find(x => x.id === id);
+      if (l) { l.on = !l.on; state.home.scene = 'Custom'; saveState(); renderActiveView(); }
+    }
+    function setLightBrightness(id, val) {
+      const l = state.home.lights.find(x => x.id === id);
+      if (l) { l.brightness = Number(val); saveState(); }
+    }
+    function adjustTemp(delta) {
+      state.home.thermostat = Math.min(82, Math.max(60, state.home.thermostat + delta));
+      saveState(); renderActiveView();
+    }
+    function toggleDoorLock() {
+      state.home.frontDoorLocked = !state.home.frontDoorLocked;
+      saveState(); renderActiveView();
+      showToast(state.home.frontDoorLocked ? 'Front door locked' : 'Front door unlocked');
+    }
+    function applyHomeScene(sc) {
+      state.home.scene = sc;
+      if (sc === 'Morning') { state.home.lights.forEach(l => { l.on = true; l.brightness = 85; }); state.home.thermostat = 72; }
+      if (sc === 'Normal') { state.home.lights.forEach(l => { l.on = (l.id === 'kitchen' || l.id === 'living'); l.brightness = 70; }); state.home.thermostat = 71; }
+      if (sc === 'Movie Night') { state.home.lights.forEach(l => { l.on = (l.id === 'living'); l.brightness = 20; }); state.home.thermostat = 70; }
+      if (sc === 'Goodnight') { state.home.lights.forEach(l => { l.on = false; }); state.home.frontDoorLocked = true; state.home.thermostat = 68; }
+      saveState(); renderActiveView();
+      showToast(`Scene set: ${sc}`);
+    }
+
+    // Timers & Alarms
+    function startQuickTimer(minutes, label) {
+      state.timers.unshift({
+        id: Date.now(),
+        label,
+        totalSec: minutes * 60,
+        remainingSec: minutes * 60,
+        running: true,
+        done: false
+      });
+      saveState(); updateHeaderBadges();
+      showToast(`Started ${minutes}m timer (${label})`);
+      if (state.activeView === 'timers') renderActiveView();
+    }
+    function addCustomTimer(e) {
+      e.preventDefault();
+      const label = document.getElementById('customTimerLabel').value.trim() || 'Kitchen Timer';
+      const min = Math.max(1, parseInt(document.getElementById('customTimerMin').value, 10) || 5);
+      startQuickTimer(min, label);
+      renderActiveView();
+    }
+    function toggleTimerPause(id) {
+      const t = state.timers.find(x => x.id === id);
+      if (t) { t.running = !t.running; saveState(); renderActiveView(); }
+    }
+    function addOneMinTimer(id) {
+      const t = state.timers.find(x => x.id === id);
+      if (t) { t.remainingSec += 60; t.totalSec = Math.max(t.totalSec, t.remainingSec); t.done = false; t.running = true; saveState(); renderActiveView(); }
+    }
+    function deleteTimer(id) {
+      state.timers = state.timers.filter(x => x.id !== id);
+      saveState(); renderActiveView();
+    }
+    function toggleAlarm(id) {
+      const a = state.alarms.find(x => x.id === id);
+      if (a) { a.enabled = !a.enabled; saveState(); renderActiveView(); }
+    }
+
+    // Calendar
+    function toggleCalendarDateMode() {
+      state.useLiveDate = !state.useLiveDate;
+      saveState(); updateClockAndDate(); renderActiveView();
+    }
+    function inspectCalendarEvent(id) {
+      const ev = getCalendarEvents().find(e => String(e.id) === String(id));
+      if (!ev) return;
+      openHubModal(ev.title, ev.color, `
+        <div class="bg-black/25 rounded-2xl p-4 space-y-2 border border-white/5">
+          <div class="flex justify-between gap-3"><span class="text-xs text-zinc-400">Time</span><span class="font-semibold text-white text-right">${escapeHtml(ev.time)}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-xs text-zinc-400">Location</span><span class="text-zinc-200 text-right">${escapeHtml(ev.location || 'Google Calendar')}</span></div>
+        </div>
+        <div class="flex justify-end gap-2">
+          ${ev.meet ? `<button onclick="openMeetModal('${escapeHtml(String(ev.id))}')" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 cursor-pointer">Join Meet</button>` : ''}
+          <button onclick="deleteCalendarEvent('${escapeHtml(String(ev.id))}'); closeHubModal()" class="px-4 py-2 rounded-full text-xs font-semibold bg-red-500/15 text-red-300 cursor-pointer">Remove</button>
+          <button onclick="closeHubModal()" class="px-4 py-2 rounded-full text-xs font-semibold accent-bg cursor-pointer">Done</button>
+        </div>
+      `);
+    }
+    function openMeetModal(id) {
+      const ev = getCalendarEvents().find(e => String(e.id) === String(id));
+      if (!ev || !ev.meet) return;
+      const joinUrl = ev.meet.url || `https://meet.google.com/${ev.meet.code}`;
+      openHubModal(`Google Meet • ${ev.title}`, '#34A853', `
+        <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-400/25 space-y-2">
+          <div class="text-xs text-emerald-200">${ev.meet.inMin != null ? `Meeting starts in ${ev.meet.inMin} minutes` : 'Google Meet Video Call'}</div>
+          <div class="font-mono text-sm text-white break-all">${escapeHtml(joinUrl.replace(/^https:\/\//, ''))}</div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button onclick="navigator.clipboard && navigator.clipboard.writeText('${escapeHtml(joinUrl)}'); showToast('Meet link copied')" class="px-4 py-2 rounded-full bg-white/10 text-xs font-semibold cursor-pointer">Copy Link</button>
+          <a href="${escapeHtml(joinUrl)}" target="_blank" rel="noopener" onclick="closeHubModal()" class="px-4 py-2 rounded-full bg-emerald-500 text-black text-xs font-bold">Join Now ↗</a>
+        </div>
+      `);
+    }
+    function openAddEventModal() {
+      const liveHint = isGoogleConnected() ? '<p class="text-[11px] text-emerald-300">Will be created on your primary Google Calendar for today.</p>' : '';
+      openHubModal('Add to Google Calendar', '#4285F4', `
+        <form onsubmit="submitNewCalendarEvent(event)" class="space-y-3">
+          ${liveHint}
+          <input id="evTitleInput" required type="text" placeholder="Event title (e.g., Family Dinner)" class="w-full rounded-xl bg-black/30 border border-white/10 px-3.5 py-2 text-white focus:outline-none focus:border-[#8AB4F8]" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="evTimeInput" required type="text" placeholder="6 – 7:30 PM (or 18:00)" class="w-full rounded-xl bg-black/30 border border-white/10 px-3.5 py-2 text-white focus:outline-none focus:border-[#8AB4F8]" />
+            <select id="evColorInput" class="w-full rounded-xl bg-[#141618] border border-white/10 px-3 py-2 text-white focus:outline-none">
+              <option value="#4285F4">Blue (Work/Home)</option>
+              <option value="#A142F4">Purple (School)</option>
+              <option value="#34A853">Green (Health)</option>
+              <option value="#EA4335">Coral (Sports)</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeHubModal()" class="px-4 py-2 rounded-full text-xs text-zinc-300 cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-full accent-bg text-xs font-semibold cursor-pointer">Save Event</button>
+          </div>
+        </form>
+      `);
+    }
+    function parseTimeRangeForToday(text) {
+      const m = String(text || '').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+      if (!m) return null;
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2] || '0', 10);
+      const mer = (m[3] || '').toLowerCase();
+      if (mer === 'pm' && h < 12) h += 12;
+      if (mer === 'am' && h === 12) h = 0;
+      const start = new Date();
+      start.setHours(h, min, 0, 0);
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+      return { start, end };
+    }
+    async function submitNewCalendarEvent(e) {
+      e.preventDefault();
+      const title = document.getElementById('evTitleInput').value.trim();
+      const timeText = document.getElementById('evTimeInput').value.trim();
+      const color = document.getElementById('evColorInput').value;
+      if (isGoogleConnected()) {
+        try {
+          const parsed = parseTimeRangeForToday(timeText);
+          const body = parsed
+            ? { summary: title, start: { dateTime: parsed.start.toISOString() }, end: { dateTime: parsed.end.toISOString() } }
+            : { summary: title, start: { date: new Date().toISOString().slice(0, 10) }, end: { date: new Date().toISOString().slice(0, 10) } };
+          await googleApiFetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
+            method: 'POST',
+            body: JSON.stringify(body)
+          });
+          await fetchGoogleCalendarToday();
+          closeHubModal(); renderActiveView();
+          showToast('Event added to Google Calendar');
+          return;
+        } catch (err) {
+          showToast(`Calendar error: ${err.message}`);
+          return;
+        }
+      }
+      state.calendarEvents.push({
+        id: Date.now(),
+        title,
+        time: timeText,
+        color,
+        location: 'Added via Pixel Tablet Hub',
+        meet: null
+      });
+      saveState(); closeHubModal(); renderActiveView();
+      showToast('Event added to Calendar');
+    }
+    async function deleteCalendarEvent(id) {
+      const ev = getCalendarEvents().find(e => String(e.id) === String(id));
+      if (ev && ev.isLive && isGoogleConnected()) {
+        try {
+          await googleApiFetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(ev.id)}`, { method: 'DELETE' });
+          await fetchGoogleCalendarToday();
+          renderActiveView();
+          showToast('Event removed from Google Calendar');
+        } catch (err) {
+          showToast(`Remove failed: ${err.message}`);
+        }
+        return;
+      }
+      undoSnapshot = [...state.calendarEvents];
+      state.calendarEvents = state.calendarEvents.filter(e => String(e.id) !== String(id));
+      saveState(); renderActiveView();
+      showToast('Event removed', () => { state.calendarEvents = undoSnapshot; saveState(); renderActiveView(); });
+    }
+
+    // Settings, Kiosk & Ambient Mode
+    function toggleSeconds() { state.showSeconds = !state.showSeconds; saveState(); updateClockAndDate(); renderActiveView(); }
+    function setAmbientTimeout(val) { state.ambientTimeoutMin = Number(val); saveState(); resetIdleTimer(); showToast(val == 0 ? 'Ambient auto-start off' : `Ambient mode after ${val}m idle`); }
+    async function toggleWakeLock() {
+      state.wakeLockEnabled = !state.wakeLockEnabled;
+      try {
+        if (state.wakeLockEnabled && 'wakeLock' in navigator) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          showToast('Screen Wake Lock active');
+        } else if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+          showToast('Screen Wake Lock off');
+        } else {
+          showToast(state.wakeLockEnabled ? 'Saved (Wake Lock API unavailable in this browser)' : 'Screen Wake Lock off');
+        }
+      } catch {
+        showToast('Wake Lock blocked by browser/frame');
+      }
+      saveState(); renderActiveView();
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => showToast('Fullscreen not allowed in this view'));
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      applyTheme();
+      updateClockAndDate();
+      switchView('home');
+      showToast('Demo data reset');
+    }
+
+    function enterAmbientMode() {
+      const overlay = document.getElementById('ambientOverlay');
+      applyAmbientScene();
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      clearInterval(ambientCycleTimer);
+      ambientCycleTimer = setInterval(() => {
+        ambientSceneIndex = (ambientSceneIndex + 1) % AMBIENT_SCENES.length;
+        applyAmbientScene();
+      }, 9000);
+    }
+    function applyAmbientScene() {
+      const sc = AMBIENT_SCENES[ambientSceneIndex];
+      document.getElementById('ambientBackdrop').style.background = sc.css;
+      document.getElementById('ambientCaption').textContent = `Family Favorites • ${sc.caption.split('• ')[1]}`;
+    }
+    function exitAmbientMode() {
+      const overlay = document.getElementById('ambientOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      clearInterval(ambientCycleTimer);
+      resetIdleTimer();
+    }
+    function resetIdleTimer() {
+      clearTimeout(idleTimer);
+      if (state.ambientTimeoutMin > 0) {
+        idleTimer = setTimeout(() => {
+          const overlay = document.getElementById('ambientOverlay');
+          if (overlay.classList.contains('hidden')) enterAmbientMode();
+        }, state.ambientTimeoutMin * 60 * 1000);
+      }
+    }
+    ['pointerdown', 'keydown'].forEach(evt => window.addEventListener(evt, () => {
+      if (document.getElementById('ambientOverlay').classList.contains('hidden')) resetIdleTimer();
+    }));
+
+    // Gemini, Modals & App Drawer
+    function editUserName() {
+      openHubModal('Personalize Hub Greeting', '#8AB4F8', `
+        <form onsubmit="saveUserName(event)" class="space-y-3">
+          <input id="nameEditInput" type="text" value="${escapeHtml(state.userName)}" class="w-full rounded-xl bg-black/30 border border-white/10 px-3.5 py-2 text-white focus:outline-none focus:border-[#8AB4F8]" />
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeHubModal()" class="px-4 py-2 rounded-full text-xs text-zinc-300 cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-full accent-bg text-xs font-semibold cursor-pointer">Save</button>
+          </div>
+        </form>
+      `);
+    }
+    function saveUserName(e) {
+      e.preventDefault();
+      const v = document.getElementById('nameEditInput').value.trim();
+      if (v) { state.userName = v; saveState(); renderActiveView(); }
+      closeHubModal();
+    }
+    function handleQuickGeminiSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('quickGeminiInput');
+      const prompt = inp.value.trim();
+      inp.value = '';
+      openGeminiModal(prompt);
+    }
+    function formatGeminiText(text) {
+      // Escape HTML first so Gemini output can never inject scripts/markup
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="bg-black/30 px-1 py-0.5 rounded text-xs">$1</code>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function buildGeminiContextText() {
+      const w = liveData.weather;
+      const useC = localSecrets.weatherUnit === 'C';
+      const weatherLine = w
+        ? `${Math.round(useC ? w.tempC : w.tempF)}°${useC ? 'C' : 'F'}, ${w.condition} in ${w.locationName}`
+        : '72°F, Partly Cloudy (demo)';
+      const events = getCalendarEvents().map(e => `- ${e.time}: ${e.title}`).join('\n') || '- None';
+      const tasks = getTasks().filter(t => !t.done).map(t => `- ${t.title} (${t.due})`).join('\n') || '- None';
+      const shop = state.shoppingItems.filter(i => !i.checked).map(i => i.text).join(', ') || 'None';
+      const unread = getEmails().filter(e => e.unread).map(e => `- ${e.sender}: ${e.subject}`).join('\n') || '- None';
+      return [
+        `User name: ${state.userName}`,
+        `Weather: ${weatherLine}`,
+        `Today's calendar:\n${events}`,
+        `Open tasks:\n${tasks}`,
+        `Shopping list (unchecked): ${shop}`,
+        `Unread emails:\n${unread}`
+      ].join('\n\n');
+    }
+
+    async function callLiveGemini(prompt) {
+      const key = (localSecrets.geminiApiKey || '').trim();
+      const model = (localSecrets.geminiModel || 'gemini-3.5-flash-lite').trim();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const contents = geminiHistory.map(m => ({
+        role: m.role,
+        parts: [{ text: m.text }]
+      }));
+      const body = { contents };
+      if (localSecrets.geminiShareContext) {
+        body.system_instruction = {
+          parts: [{
+            text: `You are a concise, helpful Google Pixel Tablet Hub assistant. Keep answers brief and easy to glance at on a home tablet.\n\nCurrent Hub Context:\n${buildGeminiContextText()}`
+          }]
+        };
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const json = await res.json();
+      if (!res.ok || json.error) {
+        throw new Error((json.error && json.error.message) || `Gemini API ${res.status}`);
+      }
+      const reply = json.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+      if (!reply) throw new Error('Gemini returned an empty response');
+      return reply;
+    }
+
+    function openGeminiModal(initialPrompt = '') {
+      const hasLiveKey = Boolean((localSecrets.geminiApiKey || '').trim());
+      geminiHistory = [];
+      const modeBadge = hasLiveKey
+        ? `<div class="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full inline-block">Live • ${escapeHtml(localSecrets.geminiModel || 'gemini-3.5-flash-lite')}</div>`
+        : `<div class="text-[10px] font-semibold text-zinc-400 bg-white/10 px-2.5 py-0.5 rounded-full inline-block">Demo mode — add Gemini key in Settings for live answers</div>`;
+
+      const introHtml = `Hi ${escapeHtml(state.userName)}! You have <strong>${getEmails().filter(e => e.unread).length} unread emails</strong>, <strong>${getTasks().filter(t => !t.done).length} open tasks</strong>, and <strong>${state.shoppingItems.filter(i => !i.checked).length} items</strong> left on your Keep list.`;
+
+      openHubModal('Google Gemini Assistant', '#9B72CB', `
+        ${modeBadge}
+        <div id="geminiChatHistory" class="space-y-3 max-h-60 overflow-y-auto custom-scroll pr-1">
+          ${initialPrompt ? '' : `<div class="bg-[#262930] border border-white/10 rounded-2xl p-4 text-zinc-100 leading-relaxed">${introHtml}</div>`}
+        </div>
+        <form onsubmit="sendModalGeminiPrompt(event)" class="flex items-center gap-2 pt-2">
+          <input id="modalGeminiInput" type="text" placeholder="Ask Gemini..." class="flex-1 rounded-full bg-black/35 border border-white/15 px-4 py-2 text-sm text-white focus:outline-none focus:border-[#8AB4F8]" />
+          <button id="modalGeminiSubmit" type="submit" class="px-4 py-2 rounded-full accent-bg font-semibold text-xs cursor-pointer disabled:opacity-50">Ask</button>
+        </form>
+      `);
+
+      if (initialPrompt) {
+        submitGeminiPrompt(initialPrompt);
+      }
+    }
+
+    function sendModalGeminiPrompt(e) {
+      e.preventDefault();
+      if (geminiPending) return;
+      const inp = document.getElementById('modalGeminiInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      submitGeminiPrompt(q);
+    }
+
+    async function submitGeminiPrompt(q) {
+      const box = document.getElementById('geminiChatHistory');
+      const btn = document.getElementById('modalGeminiSubmit');
+      if (!box) return;
+
+      box.innerHTML += `<div class="bg-white/10 rounded-2xl px-4 py-2 text-white ml-8 text-right">${escapeHtml(q)}</div>`;
+      const hasLiveKey = Boolean((localSecrets.geminiApiKey || '').trim());
+
+      if (!hasLiveKey) {
+        box.innerHTML += `<div class="bg-[#262930] border border-white/10 rounded-2xl p-4 text-zinc-100 leading-relaxed">${getGeminiReply(q)}</div>`;
+        box.scrollTop = box.scrollHeight;
+        return;
+      }
+
+      const loadId = `gem-load-${Date.now()}`;
+      box.innerHTML += `<div id="${loadId}" class="bg-[#262930] border border-white/10 rounded-2xl px-4 py-3 text-zinc-400 text-xs animate-pulse">Thinking…</div>`;
+      box.scrollTop = box.scrollHeight;
+      geminiPending = true;
+      if (btn) btn.disabled = true;
+
+      geminiHistory.push({ role: 'user', text: q });
+      try {
+        const reply = await callLiveGemini(q);
+        geminiHistory.push({ role: 'model', text: reply });
+        const el = document.getElementById(loadId);
+        if (el) {
+          el.className = 'bg-[#262930] border border-white/10 rounded-2xl p-4 text-zinc-100 leading-relaxed';
+          el.innerHTML = formatGeminiText(reply);
+        }
+      } catch (err) {
+        geminiHistory.pop();
+        const el = document.getElementById(loadId);
+        if (el) {
+          el.className = 'bg-red-500/15 border border-red-400/30 rounded-2xl p-3.5 text-red-200 text-xs';
+          el.textContent = `Gemini error: ${err.message}`;
+        }
+      } finally {
+        geminiPending = false;
+        if (btn) btn.disabled = false;
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function getGeminiReply(q) {
+      const l = q.toLowerCase();
+      if (l.includes('dinner') || l.includes('recipe')) return 'How about <strong>Lemon Herb Salmon & Spring Greens</strong> using your Keep items (cucumber, red onions, spring greens, olive oil)?';
+      if (l.includes('timer')) return 'Tap <strong>Quick Timers</strong> on Home or the clock icon in the dock to start a live chiming countdown!';
+      if (l.includes('email') || l.includes('gmail')) return `You have <strong>${getEmails().filter(e => e.unread).length} unread emails</strong> in your inbox.`;
+      return `Simulated reply for <strong>"${escapeHtml(q)}"</strong>. Add your Gemini API key in Settings for live answers!`;
+    }
+    function openRecipeModal() {
+      openHubModal('Healthy Snack Recipes • Gemini', '#2B8282', `
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-teal-950/60 border border-teal-500/20">
+            <h4 class="font-semibold text-teal-200">1. Crisp Cucumber & Herb Yogurt Cups</h4>
+            <p class="text-xs text-zinc-300 mt-1">Uses cucumber, olive oil & red onions • 5 mins</p>
+          </div>
+          <button onclick="state.shoppingItems.unshift({id:Date.now(),text:'Greek yogurt',checked:false,cat:'Dairy'}); saveState(); renderActiveView(); closeHubModal(); showToast('Added Greek yogurt to Keep')" class="w-full py-2.5 rounded-full bg-[#2B8282] hover:bg-[#349999] text-white font-semibold text-xs cursor-pointer">
+            + Add Greek Yogurt to Keep List
+          </button>
+        </div>
+      `);
+    }
+    function openOutdoorModal() {
+      openHubModal('Weekend Outdoor Plan • Maps', '#2F5785', `
+        <div class="p-4 rounded-2xl bg-blue-950/60 border border-blue-400/20 space-y-1">
+          <div class="font-semibold text-blue-200">Cedar Ridge Lake Loop & Campfire Site</div>
+          <div class="text-xs text-zinc-300">28 min drive • Forecast: Sunny, 75°F</div>
+        </div>
+        <div class="flex justify-end"><button onclick="closeHubModal(); showToast('Route sent to phone (simulated)')" class="px-4 py-2 rounded-full accent-bg font-semibold text-xs cursor-pointer">Send Route</button></div>
+      `);
+    }
+    function openWeatherModal() {
+      const w = liveData.weather;
+      const useC = localSecrets.weatherUnit === 'C';
+      const unit = useC ? 'C' : 'F';
+      if (w) {
+        const temp = Math.round(useC ? w.tempC : w.tempF);
+        const hi = Math.round(useC ? w.highC : w.highF);
+        const lo = Math.round(useC ? w.lowC : w.lowF);
+        const feels = Math.round(useC ? w.feelsLikeC : w.feelsLikeF);
+        const wind = useC ? `${Math.round(w.windKph)} km/h` : `${Math.round(w.windMph)} mph`;
+        openHubModal(`Weather • ${w.locationName}`, '#FBBF24', `
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-black/30 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-2xl font-bold text-white">${temp}°${unit} • ${escapeHtml(w.condition)}</div>
+                <div class="text-xs text-zinc-400 mt-1">High ${hi}° • Low ${lo}° • Feels ${feels}° • Humidity ${w.humidity}% • Wind ${wind}</div>
+              </div>
+              ${w.iconUrl ? `<img src="${escapeHtml(w.iconUrl)}" alt="" class="w-12 h-12 shrink-0" />` : `<span class="text-3xl">${weatherConditionEmoji(w.code, w.isDay)}</span>`}
+            </div>
+            ${w.hours?.length ? `
+              <div class="grid grid-cols-4 gap-2 text-center text-xs">
+                ${w.hours.map(h => `
+                  <div class="p-2 rounded-xl bg-white/5">
+                    <div class="text-zinc-400">${escapeHtml(h.label)}</div>
+                    <div class="text-base mt-0.5">${weatherConditionEmoji(h.code, h.isDay)}</div>
+                    <div class="font-bold mt-0.5 tabular-nums">${Math.round(useC ? h.tempC : h.tempF)}°</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
+              <span>Live via WeatherAPI • Updated ${new Date(w.fetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span>
+              <button onclick="fetchLiveWeather(true).then(() => openWeatherModal())" class="accent-text font-semibold hover:underline cursor-pointer">Refresh</button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+      openHubModal('Weather • Demo Forecast', '#FBBF24', `
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl bg-black/30">
+            <div class="text-2xl font-bold text-white">72°F • Partly Cloudy</div>
+            <div class="text-xs text-zinc-400 mt-1">High 76° • Low 58° • Humidity 44% • Wind 6 mph</div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="p-2 rounded-xl bg-white/5"><div class="text-zinc-400">Now</div><div class="font-bold mt-1">72°</div></div>
+            <div class="p-2 rounded-xl bg-white/5"><div class="text-zinc-400">2 PM</div><div class="font-bold mt-1">75°</div></div>
+            <div class="p-2 rounded-xl bg-white/5"><div class="text-zinc-400">5 PM</div><div class="font-bold mt-1">73°</div></div>
+            <div class="p-2 rounded-xl bg-white/5"><div class="text-zinc-400">8 PM</div><div class="font-bold mt-1">66°</div></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
+            <span>${liveData.weatherError ? escapeHtml(`Error: ${liveData.weatherError}`) : 'Add your WeatherAPI key in Settings for live weather.'}</span>
+            <button onclick="closeHubModal(); switchView('settings')" class="accent-text font-semibold hover:underline cursor-pointer">Settings →</button>
+          </div>
+        </div>
+      `);
+    }
+    function openAppDrawer() {
+      openHubModal('Google Workspace & Hub Views', '#4285F4', `
+        <div class="grid grid-cols-3 gap-3 text-center">
+          ${[
+            ['home','🏠','Hub Home'],
+            ['workspace','📧','Workspace'],
+            ['calendar','📅','Calendar'],
+            ['keep','📝','Keep Lists'],
+            ['smarthome','🏡','Home & Music'],
+            ['timers','⏱️','Timers'],
+            ['settings','⚙️','Settings']
+          ].map(([v,ic,lbl]) => `
+            <button onclick="closeHubModal(); switchView('${v}')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition cursor-pointer">
+              <div class="text-xl mb-1">${ic}</div>
+              <div class="text-xs font-medium">${lbl}</div>
+            </button>
+          `).join('')}
+          <button onclick="closeHubModal(); enterAmbientMode()" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition cursor-pointer">
+            <div class="text-xl mb-1">🖼️</div>
+            <div class="text-xs font-medium">Ambient</div>
+          </button>
+          <button onclick="closeHubModal(); openGeminiModal()" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition cursor-pointer">
+            <div class="text-xl mb-1">✨</div>
+            <div class="text-xs font-medium">Gemini</div>
+          </button>
+        </div>
+      `);
+    }
+
+    function openHubModal(title, badgeColor, bodyHtml) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBadge').style.backgroundColor = badgeColor;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      const modal = document.getElementById('hubModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeHubModal() {
+      const modal = document.getElementById('hubModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (state.activeView === 'settings') renderActiveView();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('Pixel Hub installed!');
+      if (state.activeView === 'settings') renderActiveView();
+    });
+    async function installPwaApp() {
+      if (window.matchMedia('(display-mode: standalone)').matches) {
+        showToast('Already running as an installed app');
+        return;
+      }
+      if (!deferredInstallPrompt) {
+        showToast('Open browser menu → "Install app" or "Add to Home Screen"');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (outcome === 'accepted') showToast('Installing Pixel Hub…');
+      if (state.activeView === 'settings') renderActiveView();
+    }
+
+    // Boot
+    applyTheme();
+    updateClockAndDate();
+    updateWeatherUI();
+    switchView(state.activeView || 'home');
+    resetIdleTimer();
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    if (localSecrets.gistAutoPull && localSecrets.gistToken && localSecrets.gistId) {
+      gistPull({ silentIfOlder: true });
+    }
+    if (localSecrets.weatherApiKey) {
+      fetchLiveWeather(false);
+    }
+    // Auto-refresh live WeatherAPI every 20 minutes & Google Workspace every 10 minutes
+    setInterval(() => {
+      if (localSecrets.weatherApiKey) fetchLiveWeather(false);
+    }, 20 * 60 * 1000);
+    setInterval(() => {
+      if (isGoogleConnected()) refreshAllGoogleData();
+    }, 10 * 60 * 1000);
+  </script>
+</body>
+</html>
